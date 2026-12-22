@@ -1,0 +1,619 @@
+{
+  "n_records": 176701,
+  "n_features": 48,
+  "feature_columns": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "is_morning_peak",
+    "is_evening_peak",
+    "is_peak_hour",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "traffic_volume_lag_1",
+    "traffic_volume_lag_2",
+    "traffic_volume_lag_3",
+    "traffic_volume_lag_4",
+    "avg_speed_lag_1",
+    "avg_speed_lag_2",
+    "avg_speed_lag_3",
+    "avg_speed_lag_4",
+    "occupancy_lag_1",
+    "occupancy_lag_2",
+    "occupancy_lag_3",
+    "occupancy_lag_4",
+    "traffic_volume_rolling_mean_3",
+    "traffic_volume_rolling_mean_6",
+    "traffic_volume_rolling_mean_12",
+    "avg_speed_rolling_mean_3",
+    "occupancy_rolling_mean_3",
+    "temperature",
+    "rainfall",
+    "visibility",
+    "weather_clear",
+    "weather_cloudy",
+    "weather_rain",
+    "weather_fog",
+    "is_rainy",
+    "is_foggy",
+    "is_low_visibility",
+    "public_holiday",
+    "event_flag",
+    "roadwork_flag",
+    "is_special_day",
+    "latitude",
+    "longitude",
+    "road_capacity",
+    "signal_timing"
+  ],
+  "feature_selection": {
+    "feature_columns": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "day_of_month",
+      "month",
+      "is_weekend",
+      "is_morning_peak",
+      "is_evening_peak",
+      "is_peak_hour",
+      "hour_sin",
+      "hour_cos",
+      "day_sin",
+      "day_cos",
+      "traffic_volume_lag_1",
+      "traffic_volume_lag_2",
+      "traffic_volume_lag_3",
+      "traffic_volume_lag_4",
+      "avg_speed_lag_1",
+      "avg_speed_lag_2",
+      "avg_speed_lag_3",
+      "avg_speed_lag_4",
+      "occupancy_lag_1",
+      "occupancy_lag_2",
+      "occupancy_lag_3",
+      "occupancy_lag_4",
+      "traffic_volume_rolling_mean_3",
+      "traffic_volume_rolling_mean_6",
+      "traffic_volume_rolling_mean_12",
+      "avg_speed_rolling_mean_3",
+      "occupancy_rolling_mean_3",
+      "temperature",
+      "rainfall",
+      "visibility",
+      "weather_clear",
+      "weather_cloudy",
+      "weather_rain",
+      "weather_fog",
+      "is_rainy",
+      "is_foggy",
+      "is_low_visibility",
+      "public_holiday",
+      "event_flag",
+      "roadwork_flag",
+      "is_special_day",
+      "latitude",
+      "longitude",
+      "road_capacity",
+      "signal_timing"
+    ],
+    "n_features": 48,
+    "n_targets_excluded": 12,
+    "excluded_columns": {
+      "road_id": "identifier (categorical key, not a numeric feature)",
+      "road_name": "identifier / free text",
+      "date": "raw date string (superseded by time features + timestamp)",
+      "time": "raw time string (superseded by time features)",
+      "timestamp": "chronological key, not a feature",
+      "weather_hour": "join key from Phase 4",
+      "station_id": "duplicate of weather_station_id (join evidence)",
+      "weather_station_id": "identifier",
+      "weather_condition": "raw category (one-hot encoded into weather_*)",
+      "weather_condition_raw": "pre-standardisation category (audit only)",
+      "vehicle_type_dist": "raw JSON string (non-numeric)",
+      "veh_2W": "present-window composition (time-varying reading, not history)",
+      "veh_Car": "present-window composition",
+      "veh_LCV": "present-window composition",
+      "veh_HCV": "present-window composition",
+      "vehicle_count": "duplicate of traffic_volume (identical values)",
+      "traffic_volume": "present-window target source (history captured by lags)",
+      "avg_speed": "present-window target source (history captured by lags)",
+      "occupancy": "present-window reading (history captured by lags)",
+      "congestion_level": "present-window classification target",
+      "travel_time": "present-window target (derived from volume/speed)",
+      "accident_count": "raw target source (encoded as target_accident_risk)"
+    },
+    "feature_target_overlap": []
+  },
+  "split": {
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "n_timestamps": 7248,
+    "n_timestamps_by_split": {
+      "train": 5073,
+      "val": 1087,
+      "test": 1088
+    },
+    "time_span": {
+      "train": [
+        "2025-01-01 00:00:00",
+        "2025-04-16 16:00:00"
+      ],
+      "val": [
+        "2025-04-16 16:30:00",
+        "2025-05-09 07:30:00"
+      ],
+      "test": [
+        "2025-05-09 08:00:00",
+        "2025-05-31 23:30:00"
+      ]
+    },
+    "rows_by_split": {
+      "train": 123716,
+      "val": 26482,
+      "test": 26503
+    }
+  },
+  "results": {
+    "traffic_volume": {
+      "task": "traffic_volume",
+      "kind": "regression",
+      "target": "target_traffic_volume",
+      "partition": {
+        "valid_total": 172114,
+        "dropped_missing_target": 4587,
+        "rows": {
+          "train": 120523,
+          "val": 25788,
+          "test": 25803
+        },
+        "masks": {
+          "train": "[ True  True  True ... False False False]",
+          "val": "[False False False ... False False False]",
+          "test": "[False False False ...  True  True  True]"
+        }
+      },
+      "best_model": "xgboost",
+      "primary_metric": "rmse",
+      "val_metrics": {
+        "dummy_regressor": {
+          "n": 25788,
+          "mae": 227.716,
+          "rmse": 278.3018,
+          "r2": -0.0003,
+          "mape": 0.8148,
+          "mape_n_evaluated": 25788,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "linear_regression": {
+          "n": 25788,
+          "mae": 55.7616,
+          "rmse": 77.9494,
+          "r2": 0.9215,
+          "mape": 0.1516,
+          "mape_n_evaluated": 25788,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "random_forest": {
+          "n": 25788,
+          "mae": 40.5509,
+          "rmse": 59.4188,
+          "r2": 0.9544,
+          "mape": 0.0973,
+          "mape_n_evaluated": 25788,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "xgboost": {
+          "n": 25788,
+          "mae": 37.4698,
+          "rmse": 54.7935,
+          "r2": 0.9612,
+          "mape": 0.0893,
+          "mape_n_evaluated": 25788,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        }
+      },
+      "test_eval": {
+        "test": {
+          "n": 25803,
+          "mae": 38.0829,
+          "rmse": 56.0781,
+          "r2": 0.9623,
+          "mape": 0.0889,
+          "mape_n_evaluated": 25803,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test_predictions_finite": true,
+        "n_test": 25803
+      }
+    },
+    "avg_speed": {
+      "task": "avg_speed",
+      "kind": "regression",
+      "target": "target_avg_speed",
+      "partition": {
+        "valid_total": 172122,
+        "dropped_missing_target": 4579,
+        "rows": {
+          "train": 120512,
+          "val": 25793,
+          "test": 25817
+        },
+        "masks": {
+          "train": "[ True  True  True ... False False False]",
+          "val": "[False False False ... False False False]",
+          "test": "[False False False ...  True  True  True]"
+        }
+      },
+      "best_model": "xgboost",
+      "primary_metric": "rmse",
+      "val_metrics": {
+        "dummy_regressor": {
+          "n": 25793,
+          "mae": 9.2685,
+          "rmse": 11.3715,
+          "r2": -0.0046,
+          "mape": 0.3158,
+          "mape_n_evaluated": 25793,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "linear_regression": {
+          "n": 25793,
+          "mae": 3.3364,
+          "rmse": 4.4233,
+          "r2": 0.848,
+          "mape": 0.11,
+          "mape_n_evaluated": 25793,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "random_forest": {
+          "n": 25793,
+          "mae": 2.7022,
+          "rmse": 3.5096,
+          "r2": 0.9043,
+          "mape": 0.084,
+          "mape_n_evaluated": 25793,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "xgboost": {
+          "n": 25793,
+          "mae": 2.6479,
+          "rmse": 3.4364,
+          "r2": 0.9083,
+          "mape": 0.0831,
+          "mape_n_evaluated": 25793,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        }
+      },
+      "test_eval": {
+        "test": {
+          "n": 25817,
+          "mae": 2.6636,
+          "rmse": 3.4674,
+          "r2": 0.913,
+          "mape": 0.0859,
+          "mape_n_evaluated": 25817,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test_predictions_finite": true,
+        "n_test": 25817
+      }
+    },
+    "congestion": {
+      "task": "congestion",
+      "kind": "classification",
+      "target": "target_congestion_level",
+      "partition": {
+        "valid_total": 150077,
+        "dropped_missing_target": 26624,
+        "rows": {
+          "train": 105064,
+          "val": 22507,
+          "test": 22506
+        },
+        "masks": {
+          "train": "[ True False  True ... False False False]",
+          "val": "[False False False ... False False False]",
+          "test": "[False False False ...  True  True  True]"
+        }
+      },
+      "best_model": "xgboost",
+      "primary_metric": "f1_macro",
+      "val_metrics": {
+        "dummy_classifier": {
+          "n": 22507,
+          "accuracy": 0.6074,
+          "precision_macro": 0.1518,
+          "recall_macro": 0.25,
+          "f1_macro": 0.1889,
+          "precision_weighted": 0.3689,
+          "recall_weighted": 0.6074,
+          "f1_weighted": 0.459,
+          "confusion_matrix": [
+            [
+              13670,
+              0,
+              0,
+              0
+            ],
+            [
+              5467,
+              0,
+              0,
+              0
+            ],
+            [
+              2177,
+              0,
+              0,
+              0
+            ],
+            [
+              1193,
+              0,
+              0,
+              0
+            ]
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_names": [
+            "Free-flow",
+            "Moderate",
+            "Heavy",
+            "Severe"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.6074    1.0000    0.7557     13670\n    Moderate     0.0000    0.0000    0.0000      5467\n       Heavy     0.0000    0.0000    0.0000      2177\n      Severe     0.0000    0.0000    0.0000      1193\n\n    accuracy                         0.6074     22507\n   macro avg     0.1518    0.2500    0.1889     22507\nweighted avg     0.3689    0.6074    0.4590     22507\n"
+        },
+        "logistic_regression": {
+          "n": 22507,
+          "accuracy": 0.8222,
+          "precision_macro": 0.6853,
+          "recall_macro": 0.728,
+          "f1_macro": 0.704,
+          "precision_weighted": 0.8398,
+          "recall_weighted": 0.8222,
+          "f1_weighted": 0.8292,
+          "confusion_matrix": [
+            [
+              12242,
+              1427,
+              1,
+              0
+            ],
+            [
+              372,
+              4170,
+              881,
+              44
+            ],
+            [
+              0,
+              290,
+              1322,
+              565
+            ],
+            [
+              0,
+              5,
+              417,
+              771
+            ]
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_names": [
+            "Free-flow",
+            "Moderate",
+            "Heavy",
+            "Severe"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9705    0.8955    0.9315     13670\n    Moderate     0.7077    0.7628    0.7342      5467\n       Heavy     0.5044    0.6073    0.5511      2177\n      Severe     0.5587    0.6463    0.5993      1193\n\n    accuracy                         0.8222     22507\n   macro avg     0.6853    0.7280    0.7040     22507\nweighted avg     0.8398    0.8222    0.8292     22507\n"
+        },
+        "random_forest": {
+          "n": 22507,
+          "accuracy": 0.8446,
+          "precision_macro": 0.7234,
+          "recall_macro": 0.7773,
+          "f1_macro": 0.7469,
+          "precision_weighted": 0.8624,
+          "recall_weighted": 0.8446,
+          "f1_weighted": 0.851,
+          "confusion_matrix": [
+            [
+              12234,
+              1436,
+              0,
+              0
+            ],
+            [
+              208,
+              4446,
+              784,
+              29
+            ],
+            [
+              0,
+              191,
+              1455,
+              531
+            ],
+            [
+              0,
+              0,
+              319,
+              874
+            ]
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_names": [
+            "Free-flow",
+            "Moderate",
+            "Heavy",
+            "Severe"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9833    0.8950    0.9370     13670\n    Moderate     0.7321    0.8132    0.7705      5467\n       Heavy     0.5688    0.6684    0.6146      2177\n      Severe     0.6095    0.7326    0.6654      1193\n\n    accuracy                         0.8446     22507\n   macro avg     0.7234    0.7773    0.7469     22507\nweighted avg     0.8624    0.8446    0.8510     22507\n"
+        },
+        "xgboost": {
+          "n": 22507,
+          "accuracy": 0.8652,
+          "precision_macro": 0.7448,
+          "recall_macro": 0.7781,
+          "f1_macro": 0.7602,
+          "precision_weighted": 0.8749,
+          "recall_weighted": 0.8652,
+          "f1_weighted": 0.8691,
+          "confusion_matrix": [
+            [
+              12642,
+              1028,
+              0,
+              0
+            ],
+            [
+              270,
+              4558,
+              620,
+              19
+            ],
+            [
+              0,
+              251,
+              1455,
+              471
+            ],
+            [
+              0,
+              1,
+              374,
+              818
+            ]
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_names": [
+            "Free-flow",
+            "Moderate",
+            "Heavy",
+            "Severe"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9791    0.9248    0.9512     13670\n    Moderate     0.7807    0.8337    0.8064      5467\n       Heavy     0.5941    0.6684    0.6291      2177\n      Severe     0.6254    0.6857    0.6541      1193\n\n    accuracy                         0.8652     22507\n   macro avg     0.7448    0.7781    0.7602     22507\nweighted avg     0.8749    0.8652    0.8691     22507\n"
+        }
+      },
+      "test_eval": {
+        "test": {
+          "n": 22506,
+          "accuracy": 0.8671,
+          "precision_macro": 0.7547,
+          "recall_macro": 0.7801,
+          "f1_macro": 0.7663,
+          "precision_weighted": 0.8766,
+          "recall_weighted": 0.8671,
+          "f1_weighted": 0.8708,
+          "confusion_matrix": [
+            [
+              12517,
+              994,
+              0,
+              0
+            ],
+            [
+              213,
+              4611,
+              584,
+              19
+            ],
+            [
+              0,
+              300,
+              1456,
+              451
+            ],
+            [
+              0,
+              1,
+              428,
+              932
+            ]
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_names": [
+            "Free-flow",
+            "Moderate",
+            "Heavy",
+            "Severe"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9833    0.9264    0.9540     13511\n    Moderate     0.7807    0.8496    0.8137      5427\n       Heavy     0.5900    0.6597    0.6229      2207\n      Severe     0.6648    0.6848    0.6746      1361\n\n    accuracy                         0.8671     22506\n   macro avg     0.7547    0.7801    0.7663     22506\nweighted avg     0.8766    0.8671    0.8708     22506\n"
+        },
+        "test_predictions_finite": true,
+        "n_test": 22506
+      }
+    }
+  },
+  "artifacts": {
+    "traffic_volume": {
+      "dummy_regressor": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\traffic_volume\\dummy_regressor.joblib",
+      "linear_regression": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\traffic_volume\\linear_regression.joblib",
+      "random_forest": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\traffic_volume\\random_forest.joblib",
+      "xgboost": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\traffic_volume\\xgboost.joblib"
+    },
+    "avg_speed": {
+      "dummy_regressor": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\avg_speed\\dummy_regressor.joblib",
+      "linear_regression": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\avg_speed\\linear_regression.joblib",
+      "random_forest": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\avg_speed\\random_forest.joblib",
+      "xgboost": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\avg_speed\\xgboost.joblib"
+    },
+    "congestion": {
+      "dummy_classifier": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\congestion\\dummy_classifier.joblib",
+      "logistic_regression": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\congestion\\logistic_regression.joblib",
+      "random_forest": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\congestion\\random_forest.joblib",
+      "xgboost": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\classical\\congestion\\xgboost.joblib"
+    }
+  },
+  "congestion_labels": [
+    "Free-flow",
+    "Moderate",
+    "Heavy",
+    "Severe"
+  ]
+}
