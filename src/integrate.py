@@ -113,11 +113,17 @@ def load_cleaned(interim_dir: Path | str = INTERIM_DIR) -> Dict[str, pd.DataFram
 def _standardize_date(series: pd.Series) -> pd.Series:
     """Normalise a date column to ISO ``YYYY-MM-DD`` strings (object dtype).
 
-    ``dayfirst=True`` matches the project convention (weather dates are
-    DD/MM/YYYY); ISO dates such as ``2025-01-02`` are unambiguous and parse the
-    same either way.
+    Cleaned interim dates are already ISO (``YYYY-MM-DD``), so they are parsed
+    with an explicit ISO format. This matters: parsing ISO values with
+    ``format="mixed", dayfirst=True`` reinterprets them day-first and silently
+    swaps day and month (``2025-01-02`` -> ``2025-02-01``). Any value that is
+    not ISO falls back to day-first parsing to match the source convention
+    (weather dates are ``DD/MM/YYYY``).
     """
-    parsed = pd.to_datetime(series, format="mixed", dayfirst=True, errors="coerce")
+    text = series.astype("string")
+    iso_parsed = pd.to_datetime(text, format="%Y-%m-%d", errors="coerce")
+    dayfirst_parsed = pd.to_datetime(text, format="%d/%m/%Y", errors="coerce")
+    parsed = iso_parsed.fillna(dayfirst_parsed)
     iso = parsed.dt.strftime("%Y-%m-%d")
     # Keep the original value visible for anything that failed to parse.
     return iso.fillna(series.astype("string")).astype("object")
