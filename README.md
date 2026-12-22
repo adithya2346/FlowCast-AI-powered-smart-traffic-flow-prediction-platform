@@ -119,23 +119,70 @@ python -m pip install -r requirements.txt
 # Activate the environment first
 .\.venv\Scripts\Activate.ps1
 
-# (Later phases) run the pipeline / dashboard:
-# python src/ingest.py
-# python src/clean.py
-# python src/features.py
-# streamlit run dashboard/app.py
+# Run the pipeline (each stage is idempotent)
+python -m src.ingest
+python -m src.clean
+python -m src.integrate
+python -m src.features
+python -m src.eda
+python -m src.ml_models
+python -m src.optimize
+python -m src.deep_learning
+python -m src.benchmark
+python -m src.prediction_engine
+
+# Launch the dashboard
+streamlit run dashboard/app.py
 ```
 
-The individual pipeline stages and the dashboard are implemented in later
-phases; only the project skeleton exists at present.
+---
+
+## Dashboard
+
+The Streamlit dashboard (`dashboard/app.py`) is a dark traffic-command-centre
+with sidebar navigation. It ships nine required views plus a landing page and a
+data/reports module:
+
+1. **Live prediction** — observed conditions and current-window + horizon forecasts.
+2. **Historical trends** — volume/speed timelines and hourly/daily profiles.
+3. **Congestion heatmap** — observed and forecast congestion by hour/day.
+4. **Road comparison** — observed vs predicted metrics across segments.
+5. **Model performance** — MAE/RMSE/R²/MAPE, accuracy/macro-F1, actual vs predicted.
+6. **Feature importance** — top-20 drivers per task, with explainability notes.
+7. **Forecast visualization** — 30/60/90/120-minute volume and speed fan charts.
+8. **Prediction confidence** — confidence scores, ±90 % intervals, reliability evidence.
+9. **Weather vs traffic** — condition/rainfall/temperature/visibility relationships.
+
+Plus **Data & reports**: dataset upload, schema validation, data-quality summary,
+model information, a prediction interface, CSV export, and Markdown/PDF reports.
+
+> **Scope note:** every output is generated from the *historical* dataset and the
+> persisted models — the dashboard does not consume a live feed.
+
+---
+
+## Testing
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The suite covers ingestion, cleaning, integration, feature engineering, classical
+ML, optimisation, benchmarking, the prediction engine and the dashboard
+(including headless rendering of every view). See
+[reports/final_testing_report.md](reports/final_testing_report.md) for the full
+results and the PRD acceptance checklist.
 
 ---
 
 ## Project Status
 
-**Phase 1 – Project Setup** (complete): repository skeleton, environment,
-configuration, documentation and version control initialised.
+All phases (1–18) are complete: project setup, ingestion, cleaning,
+integration, feature engineering, EDA, classical ML baselines, model
+optimisation, deep learning, benchmarking, the multi-horizon prediction engine,
+and the interactive dashboard, with a passing end-to-end test suite.
 
-Subsequent phases (data integration, cleaning, feature engineering, EDA,
-classical ML, deep learning, evaluation, prediction engine, dashboard,
-reporting, testing) follow the FlowCast PRD.
+Key reports: `reports/data_quality.md`, `reports/eda_report.md`,
+`reports/feature_engineering_report.md`, `reports/classical_ml_baseline_report.md`,
+`reports/model_optimization_report.md`, `reports/deep_learning_report.md`,
+`reports/model_benchmark_report.md`, `reports/final_testing_report.md`.

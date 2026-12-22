@@ -101,9 +101,17 @@ class TestChronologicalSplitter(unittest.TestCase):
         for train_idx, val_idx in optimize.timestamp_folds(groups, n_splits=3):
             train_ts, val_ts = set(groups[train_idx]), set(groups[val_idx])
             self.assertEqual(train_ts & val_ts, set())
-            covered = np.concatenate([groups[train_idx], groups[val_idx]])
-            # every row appears exactly once across a fold
-            self.assertEqual(len(covered), len(groups))
+            # no row is ever on both sides of a fold
+            self.assertEqual(set(train_idx) & set(val_idx), set())
+            # a timestamp's rows never straddle the two sides
+            for ts_value in np.unique(groups):
+                rows = np.where(groups == ts_value)[0]
+                in_train = np.isin(rows, train_idx)
+                in_val = np.isin(rows, val_idx)
+                self.assertFalse(
+                    in_train.any() and in_val.any(),
+                    "rows of one timestamp must not be split across train/validation",
+                )
 
     def test_requires_enough_timestamps(self):
         splitter = optimize.TimestampGroupTimeSeriesSplit(n_splits=5)
@@ -346,7 +354,7 @@ class TestRealSubsetIntegration(unittest.TestCase):
         self.assertIn("unweighted", names)
         self.assertIn("balanced_weights", names)
         self.assertIn("random_forest_class_weight_balanced", names)
-        self.assertTrue(any(v["variant"].startswith("balanced_top") for v in names))
+        self.assertTrue(any(name.startswith("balanced_top") for name in names))
         n_features = len(_SUBSET["feature_cols"])
         for v in variants:
             self.assertTrue(np.isfinite(v["f1_macro"]))
