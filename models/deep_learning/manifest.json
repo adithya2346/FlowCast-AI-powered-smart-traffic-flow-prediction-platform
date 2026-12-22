@@ -1,0 +1,203 @@
+{
+  "phase": 10,
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "sequence_length": 12,
+  "step_minutes": 30,
+  "n_features": 48,
+  "feature_columns": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "is_morning_peak",
+    "is_evening_peak",
+    "is_peak_hour",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "traffic_volume_lag_1",
+    "traffic_volume_lag_2",
+    "traffic_volume_lag_3",
+    "traffic_volume_lag_4",
+    "avg_speed_lag_1",
+    "avg_speed_lag_2",
+    "avg_speed_lag_3",
+    "avg_speed_lag_4",
+    "occupancy_lag_1",
+    "occupancy_lag_2",
+    "occupancy_lag_3",
+    "occupancy_lag_4",
+    "traffic_volume_rolling_mean_3",
+    "traffic_volume_rolling_mean_6",
+    "traffic_volume_rolling_mean_12",
+    "avg_speed_rolling_mean_3",
+    "occupancy_rolling_mean_3",
+    "temperature",
+    "rainfall",
+    "visibility",
+    "weather_clear",
+    "weather_cloudy",
+    "weather_rain",
+    "weather_fog",
+    "is_rainy",
+    "is_foggy",
+    "is_low_visibility",
+    "public_holiday",
+    "event_flag",
+    "roadwork_flag",
+    "is_special_day",
+    "latitude",
+    "longitude",
+    "road_capacity",
+    "signal_timing"
+  ],
+  "split": {
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "n_timestamps": 7248,
+    "n_timestamps_by_split": {
+      "train": 5073,
+      "val": 1087,
+      "test": 1088
+    },
+    "time_span": {
+      "train": [
+        "2025-01-01 00:00:00",
+        "2025-04-16 16:00:00"
+      ],
+      "val": [
+        "2025-04-16 16:30:00",
+        "2025-05-09 07:30:00"
+      ],
+      "test": [
+        "2025-05-09 08:00:00",
+        "2025-05-31 23:30:00"
+      ]
+    },
+    "rows_by_split": {
+      "train": 123716,
+      "val": 26482,
+      "test": 26503
+    }
+  },
+  "selected": {
+    "traffic_volume": "gru",
+    "avg_speed": "gru"
+  },
+  "results": {
+    "traffic_volume": {
+      "lstm": {
+        "val": {
+          "n": 19202,
+          "mae": 36.2699,
+          "rmse": 52.9011,
+          "r2": 0.9636,
+          "mape": 0.0885,
+          "mape_n_evaluated": 19202,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test": {
+          "n": 19152,
+          "mae": 37.3243,
+          "rmse": 54.5007,
+          "r2": 0.9644,
+          "mape": 0.0899,
+          "mape_n_evaluated": 19152,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        }
+      },
+      "gru": {
+        "val": {
+          "n": 19202,
+          "mae": 36.1829,
+          "rmse": 52.4999,
+          "r2": 0.9641,
+          "mape": 0.089,
+          "mape_n_evaluated": 19202,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test": {
+          "n": 19152,
+          "mae": 37.1371,
+          "rmse": 54.1376,
+          "r2": 0.9649,
+          "mape": 0.0899,
+          "mape_n_evaluated": 19152,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        }
+      }
+    },
+    "avg_speed": {
+      "lstm": {
+        "val": {
+          "n": 19206,
+          "mae": 2.6478,
+          "rmse": 3.4234,
+          "r2": 0.9087,
+          "mape": 0.0824,
+          "mape_n_evaluated": 19206,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test": {
+          "n": 19163,
+          "mae": 2.6342,
+          "rmse": 3.4252,
+          "r2": 0.9145,
+          "mape": 0.083,
+          "mape_n_evaluated": 19163,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        }
+      },
+      "gru": {
+        "val": {
+          "n": 19206,
+          "mae": 2.6379,
+          "rmse": 3.4064,
+          "r2": 0.9096,
+          "mape": 0.0818,
+          "mape_n_evaluated": 19206,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test": {
+          "n": 19163,
+          "mae": 2.6234,
+          "rmse": 3.4113,
+          "r2": 0.9151,
+          "mape": 0.0824,
+          "mape_n_evaluated": 19163,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        }
+      }
+    }
+  },
+  "config": {
+    "hidden_size": 64,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 512,
+    "max_epochs": 35,
+    "patience": 6,
+    "min_delta": 1e-05,
+    "lr_factor": 0.5,
+    "lr_patience": 2,
+    "grad_clip": 1.0,
+    "seed": 42
+  }
+}
