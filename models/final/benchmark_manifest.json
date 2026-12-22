@@ -1,0 +1,965 @@
+{
+  "phase": 11,
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "sequence_length": 12,
+  "step_minutes": 30,
+  "primary_metric": "rmse",
+  "contenders": [
+    "xgboost",
+    "random_forest",
+    "lstm",
+    "gru"
+  ],
+  "split": {
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "n_timestamps": 7248,
+    "n_timestamps_by_split": {
+      "train": 5073,
+      "val": 1087,
+      "test": 1088
+    },
+    "time_span": {
+      "train": [
+        "2025-01-01 00:00:00",
+        "2025-04-16 16:00:00"
+      ],
+      "val": [
+        "2025-04-16 16:30:00",
+        "2025-05-09 07:30:00"
+      ],
+      "test": [
+        "2025-05-09 08:00:00",
+        "2025-05-31 23:30:00"
+      ]
+    },
+    "rows_by_split": {
+      "train": 123716,
+      "val": 26482,
+      "test": 26503
+    }
+  },
+  "tasks": {
+    "traffic_volume": {
+      "target": "target_traffic_volume",
+      "n_test": 19152,
+      "entries": [
+        {
+          "name": "xgboost",
+          "label": "XGBoost",
+          "family": "classical",
+          "train_seconds": 9.552,
+          "inference_seconds": 0.0542,
+          "ms_per_1k": 0.0028,
+          "test_metrics": {
+            "n": 19152,
+            "mae": 37.8506,
+            "rmse": 55.8859,
+            "r2": 0.9626,
+            "mape": 0.0887,
+            "mape_n_evaluated": 19152,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19152,
+            "mean": 0.1431,
+            "std": 55.8857,
+            "median": -0.9792,
+            "p05": -88.1254,
+            "p95": 93.8278,
+            "min": -327.2799,
+            "max": 407.3989,
+            "skew_sign": {
+              "positive": 9324,
+              "negative": 9828,
+              "zero": 0
+            }
+          },
+          "extra": {},
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-17 08:00:00",
+              "road_id": "NL-014",
+              "actual": 1078.0,
+              "predicted": 670.6011,
+              "residual": 407.3989
+            },
+            {
+              "timestamp": "2025-05-20 17:30:00",
+              "road_id": "NL-002",
+              "actual": 1477.0,
+              "predicted": 1083.4155,
+              "residual": 393.5845
+            },
+            {
+              "timestamp": "2025-05-22 18:30:00",
+              "road_id": "NL-017",
+              "actual": 1201.0,
+              "predicted": 846.6631,
+              "residual": 354.3369
+            },
+            {
+              "timestamp": "2025-05-30 08:00:00",
+              "road_id": "NL-004",
+              "actual": 811.0,
+              "predicted": 1138.2799,
+              "residual": -327.2799
+            },
+            {
+              "timestamp": "2025-05-22 18:30:00",
+              "road_id": "NL-008",
+              "actual": 1067.0,
+              "predicted": 1384.1781,
+              "residual": -317.1781
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 1389.0,
+              "predicted": 1071.8657,
+              "residual": 317.1343
+            },
+            {
+              "timestamp": "2025-05-15 08:30:00",
+              "road_id": "NL-025",
+              "actual": 1236.0,
+              "predicted": 929.23,
+              "residual": 306.77
+            },
+            {
+              "timestamp": "2025-05-28 19:00:00",
+              "road_id": "NL-008",
+              "actual": 1199.0,
+              "predicted": 897.1556,
+              "residual": 301.8444
+            },
+            {
+              "timestamp": "2025-05-22 16:00:00",
+              "road_id": "NL-004",
+              "actual": 1354.0,
+              "predicted": 1052.3706,
+              "residual": 301.6294
+            },
+            {
+              "timestamp": "2025-05-20 16:30:00",
+              "road_id": "NL-005",
+              "actual": 1156.0,
+              "predicted": 858.1884,
+              "residual": 297.8116
+            }
+          ]
+        },
+        {
+          "name": "random_forest",
+          "label": "Random Forest",
+          "family": "classical",
+          "train_seconds": 29.2502,
+          "inference_seconds": 0.1104,
+          "ms_per_1k": 0.0058,
+          "test_metrics": {
+            "n": 19152,
+            "mae": 41.3574,
+            "rmse": 61.0442,
+            "r2": 0.9554,
+            "mape": 0.0979,
+            "mape_n_evaluated": 19152,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19152,
+            "mean": 0.5848,
+            "std": 61.0414,
+            "median": -0.7976,
+            "p05": -95.1152,
+            "p95": 103.4802,
+            "min": -365.6359,
+            "max": 424.0522,
+            "skew_sign": {
+              "positive": 9398,
+              "negative": 9754,
+              "zero": 0
+            }
+          },
+          "extra": {},
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-17 08:00:00",
+              "road_id": "NL-014",
+              "actual": 1078.0,
+              "predicted": 653.9478,
+              "residual": 424.0522
+            },
+            {
+              "timestamp": "2025-05-15 08:30:00",
+              "road_id": "NL-025",
+              "actual": 1236.0,
+              "predicted": 865.0709,
+              "residual": 370.9291
+            },
+            {
+              "timestamp": "2025-05-22 17:00:00",
+              "road_id": "NL-006",
+              "actual": 1614.0,
+              "predicted": 1246.0918,
+              "residual": 367.9082
+            },
+            {
+              "timestamp": "2025-05-22 18:30:00",
+              "road_id": "NL-003",
+              "actual": 840.0,
+              "predicted": 1205.6359,
+              "residual": -365.6359
+            },
+            {
+              "timestamp": "2025-05-20 17:30:00",
+              "road_id": "NL-002",
+              "actual": 1477.0,
+              "predicted": 1111.3954,
+              "residual": 365.6046
+            },
+            {
+              "timestamp": "2025-05-20 10:00:00",
+              "road_id": "NL-010",
+              "actual": 1018.0,
+              "predicted": 659.3737,
+              "residual": 358.6263
+            },
+            {
+              "timestamp": "2025-05-20 09:30:00",
+              "road_id": "NL-014",
+              "actual": 1332.0,
+              "predicted": 973.8407,
+              "residual": 358.1593
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 1389.0,
+              "predicted": 1040.4413,
+              "residual": 348.5587
+            },
+            {
+              "timestamp": "2025-05-23 08:00:00",
+              "road_id": "NL-004",
+              "actual": 1324.0,
+              "predicted": 981.1837,
+              "residual": 342.8163
+            },
+            {
+              "timestamp": "2025-05-22 09:30:00",
+              "road_id": "NL-019",
+              "actual": 1637.0,
+              "predicted": 1295.0609,
+              "residual": 341.9391
+            }
+          ]
+        },
+        {
+          "name": "lstm",
+          "label": "LSTM",
+          "family": "deep_learning",
+          "train_seconds": 177.7477,
+          "inference_seconds": 0.0986,
+          "ms_per_1k": 0.0051,
+          "test_metrics": {
+            "n": 19152,
+            "mae": 37.3243,
+            "rmse": 54.5007,
+            "r2": 0.9644,
+            "mape": 0.0899,
+            "mape_n_evaluated": 19152,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19152,
+            "mean": -1.5866,
+            "std": 54.4776,
+            "median": -3.0678,
+            "p05": -88.6343,
+            "p95": 89.7933,
+            "min": -384.645,
+            "max": 355.5733,
+            "skew_sign": {
+              "positive": 8817,
+              "negative": 10335,
+              "zero": 0
+            }
+          },
+          "extra": {
+            "best_epoch": 23,
+            "best_val_rmse": 52.9011
+          },
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-22 18:30:00",
+              "road_id": "NL-008",
+              "actual": 1067.0,
+              "predicted": 1451.645,
+              "residual": -384.645
+            },
+            {
+              "timestamp": "2025-05-20 17:30:00",
+              "road_id": "NL-002",
+              "actual": 1477.0,
+              "predicted": 1121.4267,
+              "residual": 355.5733
+            },
+            {
+              "timestamp": "2025-05-22 10:00:00",
+              "road_id": "NL-002",
+              "actual": 924.0,
+              "predicted": 1263.376,
+              "residual": -339.376
+            },
+            {
+              "timestamp": "2025-05-22 16:00:00",
+              "road_id": "NL-004",
+              "actual": 1354.0,
+              "predicted": 1020.6376,
+              "residual": 333.3624
+            },
+            {
+              "timestamp": "2025-05-28 09:00:00",
+              "road_id": "NL-007",
+              "actual": 698.0,
+              "predicted": 1022.1595,
+              "residual": -324.1595
+            },
+            {
+              "timestamp": "2025-05-20 08:30:00",
+              "road_id": "NL-025",
+              "actual": 661.0,
+              "predicted": 980.0546,
+              "residual": -319.0546
+            },
+            {
+              "timestamp": "2025-05-28 19:00:00",
+              "road_id": "NL-008",
+              "actual": 1199.0,
+              "predicted": 898.051,
+              "residual": 300.949
+            },
+            {
+              "timestamp": "2025-05-22 08:30:00",
+              "road_id": "NL-019",
+              "actual": 1432.0,
+              "predicted": 1731.9835,
+              "residual": -299.9835
+            },
+            {
+              "timestamp": "2025-05-22 09:30:00",
+              "road_id": "NL-020",
+              "actual": 686.0,
+              "predicted": 976.3263,
+              "residual": -290.3263
+            },
+            {
+              "timestamp": "2025-05-23 09:30:00",
+              "road_id": "NL-010",
+              "actual": 802.0,
+              "predicted": 1088.3233,
+              "residual": -286.3233
+            }
+          ]
+        },
+        {
+          "name": "gru",
+          "label": "GRU",
+          "family": "deep_learning",
+          "train_seconds": 159.077,
+          "inference_seconds": 0.3312,
+          "ms_per_1k": 0.0173,
+          "test_metrics": {
+            "n": 19152,
+            "mae": 37.1371,
+            "rmse": 54.1376,
+            "r2": 0.9649,
+            "mape": 0.0899,
+            "mape_n_evaluated": 19152,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19152,
+            "mean": -2.0862,
+            "std": 54.0974,
+            "median": -3.3802,
+            "p05": -87.6394,
+            "p95": 90.2528,
+            "min": -349.3432,
+            "max": 368.1175,
+            "skew_sign": {
+              "positive": 8762,
+              "negative": 10390,
+              "zero": 0
+            }
+          },
+          "extra": {
+            "best_epoch": 23,
+            "best_val_rmse": 52.4999
+          },
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-20 17:30:00",
+              "road_id": "NL-002",
+              "actual": 1477.0,
+              "predicted": 1108.8825,
+              "residual": 368.1175
+            },
+            {
+              "timestamp": "2025-05-22 10:00:00",
+              "road_id": "NL-002",
+              "actual": 924.0,
+              "predicted": 1273.3432,
+              "residual": -349.3432
+            },
+            {
+              "timestamp": "2025-05-26 09:00:00",
+              "road_id": "NL-019",
+              "actual": 895.0,
+              "predicted": 1231.2777,
+              "residual": -336.2777
+            },
+            {
+              "timestamp": "2025-05-22 18:30:00",
+              "road_id": "NL-008",
+              "actual": 1067.0,
+              "predicted": 1400.1917,
+              "residual": -333.1917
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 1389.0,
+              "predicted": 1068.8775,
+              "residual": 320.1225
+            },
+            {
+              "timestamp": "2025-05-20 08:30:00",
+              "road_id": "NL-025",
+              "actual": 661.0,
+              "predicted": 968.8224,
+              "residual": -307.8224
+            },
+            {
+              "timestamp": "2025-05-28 09:00:00",
+              "road_id": "NL-007",
+              "actual": 698.0,
+              "predicted": 1000.6582,
+              "residual": -302.6582
+            },
+            {
+              "timestamp": "2025-05-20 09:00:00",
+              "road_id": "NL-005",
+              "actual": 800.0,
+              "predicted": 1096.8284,
+              "residual": -296.8284
+            },
+            {
+              "timestamp": "2025-05-15 17:30:00",
+              "road_id": "NL-007",
+              "actual": 1215.0,
+              "predicted": 918.7838,
+              "residual": 296.2162
+            },
+            {
+              "timestamp": "2025-05-30 18:00:00",
+              "road_id": "NL-004",
+              "actual": 1379.0,
+              "predicted": 1085.8656,
+              "residual": 293.1344
+            }
+          ]
+        }
+      ],
+      "best_classical": "XGBoost",
+      "best_dl": "GRU",
+      "best_overall": "GRU",
+      "dl_improvement_pct": 3.1283,
+      "phase10_reference": {
+        "lstm": 54.5007,
+        "gru": 54.1376
+      }
+    },
+    "avg_speed": {
+      "target": "target_avg_speed",
+      "n_test": 19163,
+      "entries": [
+        {
+          "name": "xgboost",
+          "label": "XGBoost",
+          "family": "classical",
+          "train_seconds": 13.7936,
+          "inference_seconds": 0.0575,
+          "ms_per_1k": 0.003,
+          "test_metrics": {
+            "n": 19163,
+            "mae": 2.6516,
+            "rmse": 3.4538,
+            "r2": 0.913,
+            "mape": 0.0849,
+            "mape_n_evaluated": 19163,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19163,
+            "mean": 0.0041,
+            "std": 3.4538,
+            "median": 0.0351,
+            "p05": -5.6295,
+            "p95": 5.4156,
+            "min": -17.8431,
+            "max": 18.2113,
+            "skew_sign": {
+              "positive": 9649,
+              "negative": 9514,
+              "zero": 0
+            }
+          },
+          "extra": {},
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-26 07:30:00",
+              "road_id": "NL-003",
+              "actual": 43.0,
+              "predicted": 24.7887,
+              "residual": 18.2113
+            },
+            {
+              "timestamp": "2025-05-22 15:30:00",
+              "road_id": "NL-009",
+              "actual": 9.8,
+              "predicted": 27.6431,
+              "residual": -17.8431
+            },
+            {
+              "timestamp": "2025-05-28 09:00:00",
+              "road_id": "NL-007",
+              "actual": 34.6,
+              "predicted": 17.1489,
+              "residual": 17.4511
+            },
+            {
+              "timestamp": "2025-05-20 09:30:00",
+              "road_id": "NL-014",
+              "actual": 10.6,
+              "predicted": 27.581,
+              "residual": -16.981
+            },
+            {
+              "timestamp": "2025-05-26 09:00:00",
+              "road_id": "NL-019",
+              "actual": 33.6,
+              "predicted": 16.7268,
+              "residual": 16.8732
+            },
+            {
+              "timestamp": "2025-05-20 16:30:00",
+              "road_id": "NL-005",
+              "actual": 11.6,
+              "predicted": 28.2957,
+              "residual": -16.6957
+            },
+            {
+              "timestamp": "2025-05-31 17:00:00",
+              "road_id": "NL-018",
+              "actual": 47.4,
+              "predicted": 31.3276,
+              "residual": 16.0724
+            },
+            {
+              "timestamp": "2025-05-29 18:30:00",
+              "road_id": "NL-009",
+              "actual": 9.7,
+              "predicted": 25.6835,
+              "residual": -15.9835
+            },
+            {
+              "timestamp": "2025-05-28 09:30:00",
+              "road_id": "NL-007",
+              "actual": 13.1,
+              "predicted": 28.8221,
+              "residual": -15.7221
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 8.0,
+              "predicted": 23.7166,
+              "residual": -15.7166
+            }
+          ]
+        },
+        {
+          "name": "random_forest",
+          "label": "Random Forest",
+          "family": "classical",
+          "train_seconds": 32.7431,
+          "inference_seconds": 0.1308,
+          "ms_per_1k": 0.0068,
+          "test_metrics": {
+            "n": 19163,
+            "mae": 2.6718,
+            "rmse": 3.487,
+            "r2": 0.9113,
+            "mape": 0.0845,
+            "mape_n_evaluated": 19163,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19163,
+            "mean": 0.0235,
+            "std": 3.487,
+            "median": 0.0222,
+            "p05": -5.662,
+            "p95": 5.5779,
+            "min": -20.8254,
+            "max": 17.7327,
+            "skew_sign": {
+              "positive": 9636,
+              "negative": 9527,
+              "zero": 0
+            }
+          },
+          "extra": {},
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-22 15:30:00",
+              "road_id": "NL-009",
+              "actual": 9.8,
+              "predicted": 30.6254,
+              "residual": -20.8254
+            },
+            {
+              "timestamp": "2025-05-26 07:30:00",
+              "road_id": "NL-003",
+              "actual": 43.0,
+              "predicted": 25.2673,
+              "residual": 17.7327
+            },
+            {
+              "timestamp": "2025-05-28 09:00:00",
+              "road_id": "NL-007",
+              "actual": 34.6,
+              "predicted": 16.906,
+              "residual": 17.694
+            },
+            {
+              "timestamp": "2025-05-20 10:00:00",
+              "road_id": "NL-010",
+              "actual": 23.3,
+              "predicted": 40.5892,
+              "residual": -17.2892
+            },
+            {
+              "timestamp": "2025-05-26 09:00:00",
+              "road_id": "NL-019",
+              "actual": 33.6,
+              "predicted": 16.3427,
+              "residual": 17.2573
+            },
+            {
+              "timestamp": "2025-05-20 16:30:00",
+              "road_id": "NL-005",
+              "actual": 11.6,
+              "predicted": 27.9654,
+              "residual": -16.3654
+            },
+            {
+              "timestamp": "2025-05-22 10:00:00",
+              "road_id": "NL-021",
+              "actual": 9.2,
+              "predicted": 25.4379,
+              "residual": -16.2379
+            },
+            {
+              "timestamp": "2025-05-15 08:30:00",
+              "road_id": "NL-021",
+              "actual": 30.2,
+              "predicted": 14.077,
+              "residual": 16.123
+            },
+            {
+              "timestamp": "2025-05-20 08:30:00",
+              "road_id": "NL-025",
+              "actual": 29.8,
+              "predicted": 13.7783,
+              "residual": 16.0217
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 8.0,
+              "predicted": 23.8905,
+              "residual": -15.8905
+            }
+          ]
+        },
+        {
+          "name": "lstm",
+          "label": "LSTM",
+          "family": "deep_learning",
+          "train_seconds": 189.1266,
+          "inference_seconds": 0.1174,
+          "ms_per_1k": 0.0061,
+          "test_metrics": {
+            "n": 19163,
+            "mae": 2.6342,
+            "rmse": 3.4252,
+            "r2": 0.9145,
+            "mape": 0.083,
+            "mape_n_evaluated": 19163,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19163,
+            "mean": 0.188,
+            "std": 3.4201,
+            "median": 0.2086,
+            "p05": -5.4412,
+            "p95": 5.6448,
+            "min": -15.4913,
+            "max": 18.3827,
+            "skew_sign": {
+              "positive": 10073,
+              "negative": 9090,
+              "zero": 0
+            }
+          },
+          "extra": {
+            "best_epoch": 16,
+            "best_val_rmse": 3.4234
+          },
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-26 07:30:00",
+              "road_id": "NL-003",
+              "actual": 43.0,
+              "predicted": 24.6173,
+              "residual": 18.3827
+            },
+            {
+              "timestamp": "2025-05-22 07:30:00",
+              "road_id": "NL-013",
+              "actual": 28.5,
+              "predicted": 10.8368,
+              "residual": 17.6632
+            },
+            {
+              "timestamp": "2025-05-28 09:00:00",
+              "road_id": "NL-007",
+              "actual": 34.6,
+              "predicted": 17.4293,
+              "residual": 17.1707
+            },
+            {
+              "timestamp": "2025-05-26 09:00:00",
+              "road_id": "NL-019",
+              "actual": 33.6,
+              "predicted": 16.5968,
+              "residual": 17.0032
+            },
+            {
+              "timestamp": "2025-05-20 08:30:00",
+              "road_id": "NL-025",
+              "actual": 29.8,
+              "predicted": 13.7379,
+              "residual": 16.0621
+            },
+            {
+              "timestamp": "2025-05-15 08:30:00",
+              "road_id": "NL-021",
+              "actual": 30.2,
+              "predicted": 14.2326,
+              "residual": 15.9674
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 8.0,
+              "predicted": 23.4913,
+              "residual": -15.4913
+            },
+            {
+              "timestamp": "2025-05-22 10:00:00",
+              "road_id": "NL-002",
+              "actual": 30.9,
+              "predicted": 15.6253,
+              "residual": 15.2747
+            },
+            {
+              "timestamp": "2025-05-20 16:30:00",
+              "road_id": "NL-005",
+              "actual": 11.6,
+              "predicted": 26.6925,
+              "residual": -15.0925
+            },
+            {
+              "timestamp": "2025-05-19 17:00:00",
+              "road_id": "NL-013",
+              "actual": 7.4,
+              "predicted": 22.1573,
+              "residual": -14.7573
+            }
+          ]
+        },
+        {
+          "name": "gru",
+          "label": "GRU",
+          "family": "deep_learning",
+          "train_seconds": 268.024,
+          "inference_seconds": 0.1644,
+          "ms_per_1k": 0.0086,
+          "test_metrics": {
+            "n": 19163,
+            "mae": 2.6234,
+            "rmse": 3.4113,
+            "r2": 0.9151,
+            "mape": 0.0824,
+            "mape_n_evaluated": 19163,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          },
+          "residuals": {
+            "n": 19163,
+            "mean": 0.1001,
+            "std": 3.4098,
+            "median": 0.1037,
+            "p05": -5.5024,
+            "p95": 5.5162,
+            "min": -15.2335,
+            "max": 18.0538,
+            "skew_sign": {
+              "positive": 9821,
+              "negative": 9342,
+              "zero": 0
+            }
+          },
+          "extra": {
+            "best_epoch": 21,
+            "best_val_rmse": 3.4064
+          },
+          "worst_residuals": [
+            {
+              "timestamp": "2025-05-26 09:00:00",
+              "road_id": "NL-019",
+              "actual": 33.6,
+              "predicted": 15.5462,
+              "residual": 18.0538
+            },
+            {
+              "timestamp": "2025-05-28 09:00:00",
+              "road_id": "NL-007",
+              "actual": 34.6,
+              "predicted": 16.8504,
+              "residual": 17.7496
+            },
+            {
+              "timestamp": "2025-05-26 07:30:00",
+              "road_id": "NL-003",
+              "actual": 43.0,
+              "predicted": 26.138,
+              "residual": 16.862
+            },
+            {
+              "timestamp": "2025-05-22 10:00:00",
+              "road_id": "NL-002",
+              "actual": 30.9,
+              "predicted": 14.4934,
+              "residual": 16.4066
+            },
+            {
+              "timestamp": "2025-05-22 07:30:00",
+              "road_id": "NL-013",
+              "actual": 28.5,
+              "predicted": 12.1947,
+              "residual": 16.3053
+            },
+            {
+              "timestamp": "2025-05-15 08:30:00",
+              "road_id": "NL-021",
+              "actual": 30.2,
+              "predicted": 14.0058,
+              "residual": 16.1942
+            },
+            {
+              "timestamp": "2025-05-20 08:30:00",
+              "road_id": "NL-025",
+              "actual": 29.8,
+              "predicted": 13.6415,
+              "residual": 16.1585
+            },
+            {
+              "timestamp": "2025-05-23 09:30:00",
+              "road_id": "NL-016",
+              "actual": 34.2,
+              "predicted": 18.7096,
+              "residual": 15.4904
+            },
+            {
+              "timestamp": "2025-05-16 09:30:00",
+              "road_id": "NL-002",
+              "actual": 8.0,
+              "predicted": 23.2335,
+              "residual": -15.2335
+            },
+            {
+              "timestamp": "2025-05-19 17:00:00",
+              "road_id": "NL-013",
+              "actual": 7.4,
+              "predicted": 22.5225,
+              "residual": -15.1225
+            }
+          ]
+        }
+      ],
+      "best_classical": "XGBoost",
+      "best_dl": "GRU",
+      "best_overall": "GRU",
+      "dl_improvement_pct": 1.2309,
+      "phase10_reference": {
+        "lstm": 3.4252,
+        "gru": 3.4113
+      }
+    }
+  },
+  "final_models": {
+    "traffic_volume": {
+      "architecture": "gru",
+      "weights": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\final\\deep_learning\\traffic_volume\\gru.pt",
+      "preprocess": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\final\\deep_learning\\traffic_volume\\gru_preprocess.joblib",
+      "history": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\final\\deep_learning\\traffic_volume\\gru_history.json"
+    },
+    "avg_speed": {
+      "architecture": "gru",
+      "weights": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\final\\deep_learning\\avg_speed\\gru.pt",
+      "preprocess": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\final\\deep_learning\\avg_speed\\gru_preprocess.joblib",
+      "history": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\final\\deep_learning\\avg_speed\\gru_history.json"
+    }
+  },
+  "config": {
+    "hidden_size": 64,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 512,
+    "max_epochs": 35,
+    "patience": 6,
+    "min_delta": 1e-05,
+    "lr_factor": 0.5,
+    "lr_patience": 2,
+    "grad_clip": 1.0,
+    "seed": 42
+  }
+}
