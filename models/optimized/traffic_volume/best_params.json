@@ -1,0 +1,43 @@
+{
+  "task": "traffic_volume",
+  "selected_family": "xgboost",
+  "best_params": {
+    "colsample_bytree": 0.7939319885435933,
+    "gamma": 0.31202984159928115,
+    "learning_rate": 0.050014096929757355,
+    "max_depth": 6,
+    "min_child_weight": 6,
+    "n_estimators": 359,
+    "reg_alpha": 0.07391199801845103,
+    "reg_lambda": 1.0988218841126935,
+    "subsample": 0.7454518409517176
+  },
+  "cv_score": -60.48948539559431,
+  "primary_metric": "rmse",
+  "families": {
+    "xgboost": {
+      "best_params": {
+        "colsample_bytree": 0.7939319885435933,
+        "gamma": 0.31202984159928115,
+        "learning_rate": 0.050014096929757355,
+        "max_depth": 6,
+        "min_child_weight": 6,
+        "n_estimators": 359,
+        "reg_alpha": 0.07391199801845103,
+        "reg_lambda": 1.0988218841126935,
+        "subsample": 0.7454518409517176
+      },
+      "cv_score": -60.48948539559431
+    },
+    "random_forest": {
+      "best_params": {
+        "max_depth": 14,
+        "max_features": 0.3,
+        "min_samples_leaf": 4,
+        "min_samples_split": 8,
+        "n_estimators": 163
+      },
+      "cv_score": -62.555304137414055
+    }
+  }
+}

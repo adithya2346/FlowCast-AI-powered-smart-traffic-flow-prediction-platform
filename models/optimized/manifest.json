@@ -1,0 +1,1949 @@
+{
+  "phase": 8,
+  "n_records": 176701,
+  "n_features": 48,
+  "search_n_iter": 12,
+  "rf_n_iter": 6,
+  "seed": 42,
+  "spaces": {
+    "xgboost": {
+      "n_estimators": "randint[200, 500)",
+      "max_depth": "randint[4, 9)",
+      "learning_rate": "loguniform[0.03, 0.2]",
+      "subsample": "uniform[0.6, 1]",
+      "colsample_bytree": "uniform[0.6, 1]",
+      "min_child_weight": "randint[1, 8)",
+      "reg_lambda": "loguniform[0.01, 8]",
+      "reg_alpha": "loguniform[0.001, 4]",
+      "gamma": "loguniform[0.001, 4]"
+    },
+    "random_forest": {
+      "n_estimators": "randint[100, 180)",
+      "max_depth": "[None, 10, 14, 18]",
+      "min_samples_leaf": "randint[2, 12)",
+      "min_samples_split": "randint[2, 12)",
+      "max_features": "['sqrt', 0.3]"
+    }
+  },
+  "split": {
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "cv_splits": 3,
+    "n_timestamps": 7248,
+    "n_timestamps_by_split": {
+      "train": 5073,
+      "val": 1087,
+      "test": 1088
+    },
+    "time_span": {
+      "train": [
+        "2025-01-01 00:00:00",
+        "2025-04-16 16:00:00"
+      ],
+      "val": [
+        "2025-04-16 16:30:00",
+        "2025-05-09 07:30:00"
+      ],
+      "test": [
+        "2025-05-09 08:00:00",
+        "2025-05-31 23:30:00"
+      ]
+    },
+    "rows_by_split": {
+      "train": 123716,
+      "val": 26482,
+      "test": 26503
+    }
+  },
+  "baseline": {
+    "traffic_volume": {
+      "model": "xgboost",
+      "primary_metric": "rmse",
+      "val": {
+        "n": 25788,
+        "mae": 37.4698,
+        "rmse": 54.7935,
+        "r2": 0.9612,
+        "mape": 0.0893,
+        "mape_n_evaluated": 25788,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25803,
+        "mae": 38.0829,
+        "rmse": 56.0781,
+        "r2": 0.9623,
+        "mape": 0.0889,
+        "mape_n_evaluated": 25803,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test_n": 25803
+    },
+    "avg_speed": {
+      "model": "xgboost",
+      "primary_metric": "rmse",
+      "val": {
+        "n": 25793,
+        "mae": 2.6479,
+        "rmse": 3.4364,
+        "r2": 0.9083,
+        "mape": 0.0831,
+        "mape_n_evaluated": 25793,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25817,
+        "mae": 2.6636,
+        "rmse": 3.4674,
+        "r2": 0.913,
+        "mape": 0.0859,
+        "mape_n_evaluated": 25817,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test_n": 25817
+    },
+    "congestion": {
+      "model": "xgboost",
+      "primary_metric": "f1_macro",
+      "val": {
+        "n": 22507,
+        "accuracy": 0.8652,
+        "precision_macro": 0.7448,
+        "recall_macro": 0.7781,
+        "f1_macro": 0.7602,
+        "precision_weighted": 0.8749,
+        "recall_weighted": 0.8652,
+        "f1_weighted": 0.8691,
+        "confusion_matrix": [
+          [
+            12642,
+            1028,
+            0,
+            0
+          ],
+          [
+            270,
+            4558,
+            620,
+            19
+          ],
+          [
+            0,
+            251,
+            1455,
+            471
+          ],
+          [
+            0,
+            1,
+            374,
+            818
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_names": [
+          "Free-flow",
+          "Moderate",
+          "Heavy",
+          "Severe"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9791    0.9248    0.9512     13670\n    Moderate     0.7807    0.8337    0.8064      5467\n       Heavy     0.5941    0.6684    0.6291      2177\n      Severe     0.6254    0.6857    0.6541      1193\n\n    accuracy                         0.8652     22507\n   macro avg     0.7448    0.7781    0.7602     22507\nweighted avg     0.8749    0.8652    0.8691     22507\n"
+      },
+      "test": {
+        "n": 22506,
+        "accuracy": 0.8671,
+        "precision_macro": 0.7547,
+        "recall_macro": 0.7801,
+        "f1_macro": 0.7663,
+        "precision_weighted": 0.8766,
+        "recall_weighted": 0.8671,
+        "f1_weighted": 0.8708,
+        "confusion_matrix": [
+          [
+            12517,
+            994,
+            0,
+            0
+          ],
+          [
+            213,
+            4611,
+            584,
+            19
+          ],
+          [
+            0,
+            300,
+            1456,
+            451
+          ],
+          [
+            0,
+            1,
+            428,
+            932
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_names": [
+          "Free-flow",
+          "Moderate",
+          "Heavy",
+          "Severe"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9833    0.9264    0.9540     13511\n    Moderate     0.7807    0.8496    0.8137      5427\n       Heavy     0.5900    0.6597    0.6229      2207\n      Severe     0.6648    0.6848    0.6746      1361\n\n    accuracy                         0.8671     22506\n   macro avg     0.7547    0.7801    0.7663     22506\nweighted avg     0.8766    0.8671    0.8708     22506\n"
+      },
+      "test_n": 22506
+    }
+  },
+  "tasks": {
+    "traffic_volume": {
+      "task": "traffic_volume",
+      "kind": "regression",
+      "target": "target_traffic_volume",
+      "primary_metric": "rmse",
+      "partition": {
+        "train": 120523,
+        "val": 25788,
+        "test": 25803
+      },
+      "selected_family": "xgboost",
+      "selected_cv_score": -60.7635,
+      "selected_best_params": {
+        "colsample_bytree": 0.8447,
+        "gamma": 0.0011,
+        "learning_rate": 0.0313,
+        "max_depth": 6,
+        "min_child_weight": 3,
+        "n_estimators": 369,
+        "reg_alpha": 0.0015,
+        "reg_lambda": 6.7127,
+        "subsample": 0.6931
+      },
+      "selected_val_metrics": {
+        "n": 25788,
+        "mae": 38.579,
+        "rmse": 55.9729,
+        "r2": 0.9595,
+        "mape": 0.093,
+        "mape_n_evaluated": 25788,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "families": {
+        "xgboost": {
+          "family": "xgboost",
+          "best_params": {
+            "colsample_bytree": 0.8447,
+            "gamma": 0.0011,
+            "learning_rate": 0.0313,
+            "max_depth": 6,
+            "min_child_weight": 3,
+            "n_estimators": 369,
+            "reg_alpha": 0.0015,
+            "reg_lambda": 6.7127,
+            "subsample": 0.6931
+          },
+          "cv_score": -60.7635,
+          "val_metrics": {
+            "n": 25788,
+            "mae": 38.579,
+            "rmse": 55.9729,
+            "r2": 0.9595,
+            "mape": 0.093,
+            "mape_n_evaluated": 25788,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          }
+        },
+        "random_forest": {
+          "family": "random_forest",
+          "best_params": {
+            "max_depth": 14,
+            "max_features": 0.3,
+            "min_samples_leaf": 4,
+            "min_samples_split": 8,
+            "n_estimators": 163
+          },
+          "cv_score": -62.5553,
+          "val_metrics": {
+            "n": 25788,
+            "mae": 39.0556,
+            "rmse": 56.9101,
+            "r2": 0.9582,
+            "mape": 0.0945,
+            "mape_n_evaluated": 25788,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          }
+        }
+      },
+      "comparison": [
+        {
+          "metric": "mae",
+          "baseline": 37.4698,
+          "optimized": 38.579,
+          "delta": 1.1092,
+          "improved": false
+        },
+        {
+          "metric": "rmse",
+          "baseline": 54.7935,
+          "optimized": 55.9729,
+          "delta": 1.1794,
+          "improved": false
+        },
+        {
+          "metric": "r2",
+          "baseline": 0.9612,
+          "optimized": 0.9595,
+          "delta": -0.0017,
+          "improved": false
+        },
+        {
+          "metric": "mape",
+          "baseline": 0.0893,
+          "optimized": 0.093,
+          "delta": 0.0037,
+          "improved": false
+        }
+      ],
+      "builtin_importance": [
+        [
+          "traffic_volume_lag_1",
+          0.4759032726287842
+        ],
+        [
+          "is_peak_hour",
+          0.2325926274061203
+        ],
+        [
+          "traffic_volume_lag_2",
+          0.04024489223957062
+        ],
+        [
+          "hour_cos",
+          0.02987978234887123
+        ],
+        [
+          "occupancy_lag_1",
+          0.022220121696591377
+        ],
+        [
+          "hour",
+          0.021575927734375
+        ],
+        [
+          "road_capacity",
+          0.015414083376526833
+        ],
+        [
+          "roadwork_flag",
+          0.013159534893929958
+        ],
+        [
+          "is_weekend",
+          0.011682489886879921
+        ],
+        [
+          "day_of_week",
+          0.011048455722630024
+        ],
+        [
+          "avg_speed_lag_4",
+          0.010728652589023113
+        ],
+        [
+          "event_flag",
+          0.01047535054385662
+        ],
+        [
+          "is_morning_peak",
+          0.010365464724600315
+        ],
+        [
+          "hour_sin",
+          0.009321101009845734
+        ],
+        [
+          "is_special_day",
+          0.008525855839252472
+        ],
+        [
+          "traffic_volume_lag_3",
+          0.008093473501503468
+        ],
+        [
+          "weather_rain",
+          0.007496996317058802
+        ],
+        [
+          "signal_timing",
+          0.006655140779912472
+        ],
+        [
+          "public_holiday",
+          0.005705369170755148
+        ],
+        [
+          "is_evening_peak",
+          0.005141374189406633
+        ],
+        [
+          "avg_speed_lag_1",
+          0.0051093436777591705
+        ],
+        [
+          "occupancy_lag_4",
+          0.0043246871791779995
+        ],
+        [
+          "traffic_volume_rolling_mean_3",
+          0.003528662957251072
+        ],
+        [
+          "visibility",
+          0.002967337379232049
+        ],
+        [
+          "weather_clear",
+          0.0025961846113204956
+        ],
+        [
+          "day_sin",
+          0.0024638075847178698
+        ],
+        [
+          "traffic_volume_lag_4",
+          0.002041411818936467
+        ],
+        [
+          "is_low_visibility",
+          0.0018060085130855441
+        ],
+        [
+          "latitude",
+          0.0017972412751987576
+        ],
+        [
+          "occupancy_lag_2",
+          0.00158018060028553
+        ],
+        [
+          "rainfall",
+          0.0015465235337615013
+        ],
+        [
+          "minute",
+          0.001503287348896265
+        ],
+        [
+          "avg_speed_rolling_mean_3",
+          0.001306637772358954
+        ],
+        [
+          "avg_speed_lag_3",
+          0.0011898432858288288
+        ],
+        [
+          "traffic_volume_rolling_mean_12",
+          0.0011868125293403864
+        ],
+        [
+          "traffic_volume_rolling_mean_6",
+          0.0011662855977192521
+        ],
+        [
+          "day_of_month",
+          0.0010010228725150228
+        ],
+        [
+          "occupancy_rolling_mean_3",
+          0.000976789859123528
+        ],
+        [
+          "weather_cloudy",
+          0.0009587052627466619
+        ],
+        [
+          "avg_speed_lag_2",
+          0.0008822681265883148
+        ],
+        [
+          "longitude",
+          0.0008307000389322639
+        ],
+        [
+          "occupancy_lag_3",
+          0.0007880537305027246
+        ],
+        [
+          "temperature",
+          0.0006721220561303198
+        ],
+        [
+          "day_cos",
+          0.0006664351094514132
+        ],
+        [
+          "month",
+          0.0006051857490092516
+        ],
+        [
+          "weather_fog",
+          0.0002745188248809427
+        ],
+        [
+          "is_rainy",
+          0.0
+        ],
+        [
+          "is_foggy",
+          0.0
+        ]
+      ],
+      "permutation_importance": [
+        [
+          "traffic_volume_lag_1",
+          185.63702327321022
+        ],
+        [
+          "hour_cos",
+          35.42188086732391
+        ],
+        [
+          "traffic_volume_lag_2",
+          29.68891921930471
+        ],
+        [
+          "is_peak_hour",
+          25.926680193224534
+        ],
+        [
+          "road_capacity",
+          16.86186451352062
+        ],
+        [
+          "day_of_week",
+          13.621327229180253
+        ],
+        [
+          "hour",
+          10.737170078525093
+        ],
+        [
+          "hour_sin",
+          10.67236511145275
+        ],
+        [
+          "traffic_volume_lag_3",
+          4.531134929233455
+        ],
+        [
+          "avg_speed_lag_1",
+          3.8719671492858
+        ],
+        [
+          "signal_timing",
+          1.6369285310413915
+        ],
+        [
+          "is_morning_peak",
+          1.6286937868078026
+        ],
+        [
+          "is_special_day",
+          1.5058009130151973
+        ],
+        [
+          "latitude",
+          1.4068033096665573
+        ],
+        [
+          "public_holiday",
+          1.1403497816542754
+        ],
+        [
+          "occupancy_lag_1",
+          1.05392040799275
+        ],
+        [
+          "traffic_volume_lag_4",
+          0.775571862282824
+        ],
+        [
+          "visibility",
+          0.5927072767342508
+        ],
+        [
+          "weather_clear",
+          0.35119880291567396
+        ],
+        [
+          "is_weekend",
+          0.2927923658317411
+        ],
+        [
+          "avg_speed_lag_4",
+          0.2733182261732793
+        ],
+        [
+          "traffic_volume_rolling_mean_3",
+          0.25095999695038385
+        ],
+        [
+          "longitude",
+          0.20456898152134073
+        ],
+        [
+          "occupancy_lag_3",
+          0.06891459550346184
+        ],
+        [
+          "avg_speed_lag_2",
+          0.06775367969387106
+        ],
+        [
+          "occupancy_lag_4",
+          0.0629050715783265
+        ],
+        [
+          "minute",
+          0.057561989631241775
+        ],
+        [
+          "occupancy_lag_2",
+          0.04815858284251533
+        ],
+        [
+          "avg_speed_rolling_mean_3",
+          0.04537243027705955
+        ],
+        [
+          "day_sin",
+          0.04406460705873201
+        ],
+        [
+          "is_evening_peak",
+          0.04375290045795026
+        ],
+        [
+          "traffic_volume_rolling_mean_12",
+          0.03425741198261676
+        ],
+        [
+          "rainfall",
+          0.03182029447089576
+        ],
+        [
+          "occupancy_rolling_mean_3",
+          0.02393153584148422
+        ],
+        [
+          "traffic_volume_rolling_mean_6",
+          0.02042654819551899
+        ],
+        [
+          "day_of_month",
+          0.01684164698218211
+        ],
+        [
+          "day_cos",
+          0.004908571854279842
+        ],
+        [
+          "weather_rain",
+          0.002205414987535903
+        ],
+        [
+          "weather_cloudy",
+          0.0010874645922129389
+        ],
+        [
+          "is_low_visibility",
+          0.0008361616034875397
+        ],
+        [
+          "month",
+          0.0
+        ],
+        [
+          "weather_fog",
+          0.0
+        ],
+        [
+          "is_rainy",
+          0.0
+        ],
+        [
+          "is_foggy",
+          0.0
+        ],
+        [
+          "event_flag",
+          0.0
+        ],
+        [
+          "roadwork_flag",
+          0.0
+        ],
+        [
+          "temperature",
+          -0.002849894655189189
+        ],
+        [
+          "avg_speed_lag_3",
+          -0.023095155939279265
+        ]
+      ],
+      "test_eval": {
+        "test": {
+          "n": 25803,
+          "mae": 39.1597,
+          "rmse": 57.2367,
+          "r2": 0.9607,
+          "mape": 0.0927,
+          "mape_n_evaluated": 25803,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test_predictions_finite": true,
+        "n_test": 25803
+      }
+    },
+    "avg_speed": {
+      "task": "avg_speed",
+      "kind": "regression",
+      "target": "target_avg_speed",
+      "primary_metric": "rmse",
+      "partition": {
+        "train": 120512,
+        "val": 25793,
+        "test": 25817
+      },
+      "selected_family": "xgboost",
+      "selected_cv_score": -3.8312,
+      "selected_best_params": {
+        "colsample_bytree": 0.9262,
+        "gamma": 0.3517,
+        "learning_rate": 0.1196,
+        "max_depth": 4,
+        "min_child_weight": 3,
+        "n_estimators": 460,
+        "reg_alpha": 2.1707,
+        "reg_lambda": 0.7765,
+        "subsample": 0.966
+      },
+      "selected_val_metrics": {
+        "n": 25793,
+        "mae": 2.6466,
+        "rmse": 3.4308,
+        "r2": 0.9086,
+        "mape": 0.0831,
+        "mape_n_evaluated": 25793,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "families": {
+        "xgboost": {
+          "family": "xgboost",
+          "best_params": {
+            "colsample_bytree": 0.9262,
+            "gamma": 0.3517,
+            "learning_rate": 0.1196,
+            "max_depth": 4,
+            "min_child_weight": 3,
+            "n_estimators": 460,
+            "reg_alpha": 2.1707,
+            "reg_lambda": 0.7765,
+            "subsample": 0.966
+          },
+          "cv_score": -3.8312,
+          "val_metrics": {
+            "n": 25793,
+            "mae": 2.6466,
+            "rmse": 3.4308,
+            "r2": 0.9086,
+            "mape": 0.0831,
+            "mape_n_evaluated": 25793,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          }
+        },
+        "random_forest": {
+          "family": "random_forest",
+          "best_params": {
+            "max_depth": 14,
+            "max_features": 0.3,
+            "min_samples_leaf": 9,
+            "min_samples_split": 6,
+            "n_estimators": 174
+          },
+          "cv_score": -3.9286,
+          "val_metrics": {
+            "n": 25793,
+            "mae": 2.7049,
+            "rmse": 3.4998,
+            "r2": 0.9048,
+            "mape": 0.0842,
+            "mape_n_evaluated": 25793,
+            "mape_n_zero_excluded": 0,
+            "mape_zero_policy": "exclude"
+          }
+        }
+      },
+      "comparison": [
+        {
+          "metric": "mae",
+          "baseline": 2.6479,
+          "optimized": 2.6466,
+          "delta": -0.0013,
+          "improved": true
+        },
+        {
+          "metric": "rmse",
+          "baseline": 3.4364,
+          "optimized": 3.4308,
+          "delta": -0.0056,
+          "improved": true
+        },
+        {
+          "metric": "r2",
+          "baseline": 0.9083,
+          "optimized": 0.9086,
+          "delta": 0.0003,
+          "improved": true
+        },
+        {
+          "metric": "mape",
+          "baseline": 0.0831,
+          "optimized": 0.0831,
+          "delta": 0.0,
+          "improved": false
+        }
+      ],
+      "builtin_importance": [
+        [
+          "is_peak_hour",
+          0.7244906425476074
+        ],
+        [
+          "is_weekend",
+          0.09715266525745392
+        ],
+        [
+          "avg_speed_lag_1",
+          0.04332692176103592
+        ],
+        [
+          "day_of_week",
+          0.01973467320203781
+        ],
+        [
+          "occupancy_lag_1",
+          0.016053706407546997
+        ],
+        [
+          "public_holiday",
+          0.011829319410026073
+        ],
+        [
+          "event_flag",
+          0.011550665833055973
+        ],
+        [
+          "avg_speed_lag_2",
+          0.010277611203491688
+        ],
+        [
+          "hour_cos",
+          0.008907545357942581
+        ],
+        [
+          "hour",
+          0.008702787570655346
+        ],
+        [
+          "signal_timing",
+          0.008380483835935593
+        ],
+        [
+          "is_special_day",
+          0.006344364956021309
+        ],
+        [
+          "roadwork_flag",
+          0.0058472128584980965
+        ],
+        [
+          "hour_sin",
+          0.0041109551675617695
+        ],
+        [
+          "visibility",
+          0.0032101143151521683
+        ],
+        [
+          "minute",
+          0.0027621155604720116
+        ],
+        [
+          "is_morning_peak",
+          0.0026358820032328367
+        ],
+        [
+          "occupancy_lag_2",
+          0.001918434863910079
+        ],
+        [
+          "is_evening_peak",
+          0.0015733512118458748
+        ],
+        [
+          "latitude",
+          0.0008514455403201282
+        ],
+        [
+          "occupancy_lag_3",
+          0.0008155429386533797
+        ],
+        [
+          "occupancy_rolling_mean_3",
+          0.0008005540003068745
+        ],
+        [
+          "day_of_month",
+          0.0007943400996737182
+        ],
+        [
+          "avg_speed_rolling_mean_3",
+          0.0007473370642401278
+        ],
+        [
+          "weather_cloudy",
+          0.0007366391364485025
+        ],
+        [
+          "weather_clear",
+          0.0006426538457162678
+        ],
+        [
+          "traffic_volume_lag_2",
+          0.0006119724130257964
+        ],
+        [
+          "road_capacity",
+          0.0006034056423231959
+        ],
+        [
+          "avg_speed_lag_4",
+          0.0005674359854310751
+        ],
+        [
+          "rainfall",
+          0.0004951701266691089
+        ],
+        [
+          "avg_speed_lag_3",
+          0.0004732309025712311
+        ],
+        [
+          "longitude",
+          0.0003627486003097147
+        ],
+        [
+          "traffic_volume_lag_1",
+          0.0002723500074353069
+        ],
+        [
+          "occupancy_lag_4",
+          0.0002500511473044753
+        ],
+        [
+          "traffic_volume_lag_3",
+          0.0002483768039382994
+        ],
+        [
+          "traffic_volume_lag_4",
+          0.00023852023878134787
+        ],
+        [
+          "weather_rain",
+          0.00022715951490681618
+        ],
+        [
+          "traffic_volume_rolling_mean_6",
+          0.00022588175488635898
+        ],
+        [
+          "traffic_volume_rolling_mean_3",
+          0.00022075721062719822
+        ],
+        [
+          "day_sin",
+          0.00022009170788805932
+        ],
+        [
+          "temperature",
+          0.00021675524476449937
+        ],
+        [
+          "day_cos",
+          0.00019556641927920282
+        ],
+        [
+          "month",
+          0.00018704992544371635
+        ],
+        [
+          "traffic_volume_rolling_mean_12",
+          0.000185476616024971
+        ],
+        [
+          "weather_fog",
+          0.0
+        ],
+        [
+          "is_rainy",
+          0.0
+        ],
+        [
+          "is_foggy",
+          0.0
+        ],
+        [
+          "is_low_visibility",
+          0.0
+        ]
+      ],
+      "permutation_importance": [
+        [
+          "is_peak_hour",
+          2.5729851436587827
+        ],
+        [
+          "hour_cos",
+          1.7342281250652924
+        ],
+        [
+          "hour_sin",
+          1.277825229819717
+        ],
+        [
+          "day_of_week",
+          1.2516233945518045
+        ],
+        [
+          "avg_speed_lag_1",
+          0.7847264865926754
+        ],
+        [
+          "public_holiday",
+          0.5727091376250467
+        ],
+        [
+          "hour",
+          0.42907411714439403
+        ],
+        [
+          "avg_speed_lag_2",
+          0.3610274796528466
+        ],
+        [
+          "occupancy_lag_1",
+          0.276798999731636
+        ],
+        [
+          "traffic_volume_lag_3",
+          0.16832161534378134
+        ],
+        [
+          "traffic_volume_lag_1",
+          0.1565462321092192
+        ],
+        [
+          "visibility",
+          0.09064191848719423
+        ],
+        [
+          "avg_speed_lag_3",
+          0.08734934923902227
+        ],
+        [
+          "occupancy_lag_2",
+          0.08194714377073771
+        ],
+        [
+          "signal_timing",
+          0.07837058498123124
+        ],
+        [
+          "latitude",
+          0.07589611930038194
+        ],
+        [
+          "is_evening_peak",
+          0.06800821660557163
+        ],
+        [
+          "road_capacity",
+          0.06302868156723793
+        ],
+        [
+          "occupancy_lag_3",
+          0.06302264218465634
+        ],
+        [
+          "is_weekend",
+          0.059366483598494925
+        ],
+        [
+          "traffic_volume_lag_2",
+          0.04883984797813597
+        ],
+        [
+          "is_morning_peak",
+          0.043008126427358205
+        ],
+        [
+          "avg_speed_lag_4",
+          0.0376996227511226
+        ],
+        [
+          "occupancy_lag_4",
+          0.03069713045788003
+        ],
+        [
+          "traffic_volume_rolling_mean_3",
+          0.029615813170217907
+        ],
+        [
+          "traffic_volume_lag_4",
+          0.028186971159347252
+        ],
+        [
+          "longitude",
+          0.02613270552641147
+        ],
+        [
+          "minute",
+          0.01771169448873735
+        ],
+        [
+          "traffic_volume_rolling_mean_6",
+          0.0173480802925841
+        ],
+        [
+          "weather_cloudy",
+          0.013659454032053464
+        ],
+        [
+          "is_special_day",
+          0.011431004355860707
+        ],
+        [
+          "occupancy_rolling_mean_3",
+          0.009883263055474333
+        ],
+        [
+          "avg_speed_rolling_mean_3",
+          0.008935940147992571
+        ],
+        [
+          "traffic_volume_rolling_mean_12",
+          0.007311916703555887
+        ],
+        [
+          "rainfall",
+          0.006389754515595048
+        ],
+        [
+          "weather_clear",
+          0.0022296782467969402
+        ],
+        [
+          "day_sin",
+          0.0016389200345008348
+        ],
+        [
+          "month",
+          0.0
+        ],
+        [
+          "weather_rain",
+          0.0
+        ],
+        [
+          "weather_fog",
+          0.0
+        ],
+        [
+          "is_rainy",
+          0.0
+        ],
+        [
+          "is_foggy",
+          0.0
+        ],
+        [
+          "is_low_visibility",
+          0.0
+        ],
+        [
+          "event_flag",
+          0.0
+        ],
+        [
+          "roadwork_flag",
+          0.0
+        ],
+        [
+          "day_of_month",
+          -7.04640113299071e-05
+        ],
+        [
+          "day_cos",
+          -0.0008327044799120387
+        ],
+        [
+          "temperature",
+          -0.001469231975381291
+        ]
+      ],
+      "test_eval": {
+        "test": {
+          "n": 25817,
+          "mae": 2.6427,
+          "rmse": 3.4406,
+          "r2": 0.9143,
+          "mape": 0.085,
+          "mape_n_evaluated": 25817,
+          "mape_n_zero_excluded": 0,
+          "mape_zero_policy": "exclude"
+        },
+        "test_predictions_finite": true,
+        "n_test": 25817
+      }
+    },
+    "congestion": {
+      "task": "congestion",
+      "kind": "classification",
+      "target": "target_congestion_level",
+      "primary_metric": "f1_macro",
+      "partition": {
+        "train": 105064,
+        "val": 22507,
+        "test": 22506
+      },
+      "selected_family": "xgboost",
+      "selected_cv_score": 0.7366,
+      "selected_best_params": {
+        "colsample_bytree": 0.94,
+        "gamma": 0.0416,
+        "learning_rate": 0.036,
+        "max_depth": 8,
+        "min_child_weight": 3,
+        "n_estimators": 371,
+        "reg_alpha": 0.1979,
+        "reg_lambda": 3.7641,
+        "subsample": 0.7889
+      },
+      "selected_val_metrics": {
+        "n": 22507,
+        "accuracy": 0.8621,
+        "precision_macro": 0.7417,
+        "recall_macro": 0.7771,
+        "f1_macro": 0.7579,
+        "precision_weighted": 0.873,
+        "recall_weighted": 0.8621,
+        "f1_weighted": 0.8663,
+        "confusion_matrix": [
+          [
+            12574,
+            1096,
+            0,
+            0
+          ],
+          [
+            252,
+            4560,
+            641,
+            14
+          ],
+          [
+            0,
+            254,
+            1445,
+            478
+          ],
+          [
+            0,
+            2,
+            367,
+            824
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_names": [
+          "Free-flow",
+          "Moderate",
+          "Heavy",
+          "Severe"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9804    0.9198    0.9491     13670\n    Moderate     0.7713    0.8341    0.8015      5467\n       Heavy     0.5891    0.6638    0.6242      2177\n      Severe     0.6261    0.6907    0.6568      1193\n\n    accuracy                         0.8621     22507\n   macro avg     0.7417    0.7771    0.7579     22507\nweighted avg     0.8730    0.8621    0.8663     22507\n"
+      },
+      "families": {
+        "xgboost": {
+          "family": "xgboost",
+          "best_params": {
+            "colsample_bytree": 0.94,
+            "gamma": 0.0416,
+            "learning_rate": 0.036,
+            "max_depth": 8,
+            "min_child_weight": 3,
+            "n_estimators": 371,
+            "reg_alpha": 0.1979,
+            "reg_lambda": 3.7641,
+            "subsample": 0.7889
+          },
+          "cv_score": 0.7366,
+          "val_metrics": {
+            "n": 22507,
+            "accuracy": 0.8621,
+            "precision_macro": 0.7417,
+            "recall_macro": 0.7771,
+            "f1_macro": 0.7579,
+            "precision_weighted": 0.873,
+            "recall_weighted": 0.8621,
+            "f1_weighted": 0.8663,
+            "confusion_matrix": [
+              [
+                12574,
+                1096,
+                0,
+                0
+              ],
+              [
+                252,
+                4560,
+                641,
+                14
+              ],
+              [
+                0,
+                254,
+                1445,
+                478
+              ],
+              [
+                0,
+                2,
+                367,
+                824
+              ]
+            ],
+            "labels": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "target_names": [
+              "Free-flow",
+              "Moderate",
+              "Heavy",
+              "Severe"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9804    0.9198    0.9491     13670\n    Moderate     0.7713    0.8341    0.8015      5467\n       Heavy     0.5891    0.6638    0.6242      2177\n      Severe     0.6261    0.6907    0.6568      1193\n\n    accuracy                         0.8621     22507\n   macro avg     0.7417    0.7771    0.7579     22507\nweighted avg     0.8730    0.8621    0.8663     22507\n"
+          }
+        },
+        "random_forest": {
+          "family": "random_forest",
+          "best_params": {
+            "max_depth": 14,
+            "max_features": 0.3,
+            "min_samples_leaf": 4,
+            "min_samples_split": 8,
+            "n_estimators": 163
+          },
+          "cv_score": 0.7315,
+          "val_metrics": {
+            "n": 22507,
+            "accuracy": 0.8544,
+            "precision_macro": 0.7325,
+            "recall_macro": 0.7838,
+            "f1_macro": 0.755,
+            "precision_weighted": 0.8684,
+            "recall_weighted": 0.8544,
+            "f1_weighted": 0.8595,
+            "confusion_matrix": [
+              [
+                12404,
+                1266,
+                0,
+                0
+              ],
+              [
+                227,
+                4522,
+                697,
+                21
+              ],
+              [
+                0,
+                215,
+                1400,
+                562
+              ],
+              [
+                0,
+                0,
+                289,
+                904
+              ]
+            ],
+            "labels": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "target_names": [
+              "Free-flow",
+              "Moderate",
+              "Heavy",
+              "Severe"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9820    0.9074    0.9432     13670\n    Moderate     0.7533    0.8271    0.7885      5467\n       Heavy     0.5868    0.6431    0.6136      2177\n      Severe     0.6079    0.7578    0.6746      1193\n\n    accuracy                         0.8544     22507\n   macro avg     0.7325    0.7838    0.7550     22507\nweighted avg     0.8684    0.8544    0.8595     22507\n"
+          }
+        }
+      },
+      "comparison": [
+        {
+          "metric": "accuracy",
+          "baseline": 0.8652,
+          "optimized": 0.8621,
+          "delta": -0.0031,
+          "improved": false
+        },
+        {
+          "metric": "precision_macro",
+          "baseline": 0.7448,
+          "optimized": 0.7417,
+          "delta": -0.0031,
+          "improved": false
+        },
+        {
+          "metric": "recall_macro",
+          "baseline": 0.7781,
+          "optimized": 0.7771,
+          "delta": -0.001,
+          "improved": false
+        },
+        {
+          "metric": "f1_macro",
+          "baseline": 0.7602,
+          "optimized": 0.7579,
+          "delta": -0.0023,
+          "improved": false
+        },
+        {
+          "metric": "f1_weighted",
+          "baseline": 0.8691,
+          "optimized": 0.8663,
+          "delta": -0.0028,
+          "improved": false
+        }
+      ],
+      "builtin_importance": [
+        [
+          "is_peak_hour",
+          0.2972632348537445
+        ],
+        [
+          "occupancy_lag_1",
+          0.12506665289402008
+        ],
+        [
+          "is_weekend",
+          0.051590219140052795
+        ],
+        [
+          "avg_speed_lag_1",
+          0.0483083538711071
+        ],
+        [
+          "is_special_day",
+          0.04165541008114815
+        ],
+        [
+          "roadwork_flag",
+          0.04100508987903595
+        ],
+        [
+          "day_of_week",
+          0.03396091237664223
+        ],
+        [
+          "hour_cos",
+          0.03255297616124153
+        ],
+        [
+          "hour_sin",
+          0.03176466003060341
+        ],
+        [
+          "event_flag",
+          0.029877575114369392
+        ],
+        [
+          "public_holiday",
+          0.02819097228348255
+        ],
+        [
+          "hour",
+          0.02583656646311283
+        ],
+        [
+          "is_morning_peak",
+          0.023971300572156906
+        ],
+        [
+          "is_evening_peak",
+          0.01475066039711237
+        ],
+        [
+          "signal_timing",
+          0.01058247871696949
+        ],
+        [
+          "rainfall",
+          0.010492393746972084
+        ],
+        [
+          "occupancy_lag_2",
+          0.00836877804249525
+        ],
+        [
+          "minute",
+          0.008273130282759666
+        ],
+        [
+          "weather_clear",
+          0.00819813646376133
+        ],
+        [
+          "traffic_volume_lag_1",
+          0.008152540773153305
+        ],
+        [
+          "occupancy_rolling_mean_3",
+          0.0075488402508199215
+        ],
+        [
+          "visibility",
+          0.007298233453184366
+        ],
+        [
+          "day_of_month",
+          0.0068859076127409935
+        ],
+        [
+          "avg_speed_lag_2",
+          0.006727425381541252
+        ],
+        [
+          "avg_speed_rolling_mean_3",
+          0.006428644992411137
+        ],
+        [
+          "avg_speed_lag_4",
+          0.006010657176375389
+        ],
+        [
+          "latitude",
+          0.005665956996381283
+        ],
+        [
+          "occupancy_lag_3",
+          0.005247669294476509
+        ],
+        [
+          "day_sin",
+          0.005217558704316616
+        ],
+        [
+          "occupancy_lag_4",
+          0.00505794445052743
+        ],
+        [
+          "road_capacity",
+          0.00495544821023941
+        ],
+        [
+          "traffic_volume_rolling_mean_3",
+          0.004827388562262058
+        ],
+        [
+          "traffic_volume_lag_2",
+          0.004709242377430201
+        ],
+        [
+          "avg_speed_lag_3",
+          0.004604551009833813
+        ],
+        [
+          "traffic_volume_lag_3",
+          0.004581242334097624
+        ],
+        [
+          "traffic_volume_lag_4",
+          0.004556664731353521
+        ],
+        [
+          "temperature",
+          0.004323604051023722
+        ],
+        [
+          "traffic_volume_rolling_mean_12",
+          0.004291144199669361
+        ],
+        [
+          "traffic_volume_rolling_mean_6",
+          0.004274190403521061
+        ],
+        [
+          "longitude",
+          0.004165871534496546
+        ],
+        [
+          "month",
+          0.0038723566103726625
+        ],
+        [
+          "weather_cloudy",
+          0.003848541295155883
+        ],
+        [
+          "day_cos",
+          0.0033569014631211758
+        ],
+        [
+          "is_rainy",
+          0.0012299480149522424
+        ],
+        [
+          "is_low_visibility",
+          0.00045206741197034717
+        ],
+        [
+          "weather_rain",
+          0.0
+        ],
+        [
+          "weather_fog",
+          0.0
+        ],
+        [
+          "is_foggy",
+          0.0
+        ]
+      ],
+      "permutation_importance": [
+        [
+          "is_peak_hour",
+          0.14457412311276502
+        ],
+        [
+          "day_of_week",
+          0.08944587577148924
+        ],
+        [
+          "hour_cos",
+          0.07498412051007394
+        ],
+        [
+          "occupancy_lag_1",
+          0.050695762616984566
+        ],
+        [
+          "hour_sin",
+          0.0375335749628269
+        ],
+        [
+          "hour",
+          0.025106686221930997
+        ],
+        [
+          "avg_speed_lag_1",
+          0.020950716103303613
+        ],
+        [
+          "latitude",
+          0.01080618164113043
+        ],
+        [
+          "traffic_volume_lag_1",
+          0.00977220638211338
+        ],
+        [
+          "occupancy_lag_2",
+          0.008984842075789623
+        ],
+        [
+          "signal_timing",
+          0.008371862616804272
+        ],
+        [
+          "road_capacity",
+          0.007939853515212713
+        ],
+        [
+          "longitude",
+          0.007152225877723439
+        ],
+        [
+          "avg_speed_lag_2",
+          0.006955300229632222
+        ],
+        [
+          "weather_clear",
+          0.006148331609110991
+        ],
+        [
+          "avg_speed_lag_3",
+          0.005174652933168855
+        ],
+        [
+          "traffic_volume_lag_4",
+          0.004663326101907339
+        ],
+        [
+          "public_holiday",
+          0.003957678379615981
+        ],
+        [
+          "is_special_day",
+          0.0035986812083521613
+        ],
+        [
+          "occupancy_rolling_mean_3",
+          0.0034758999979626727
+        ],
+        [
+          "rainfall",
+          0.003328505612477084
+        ],
+        [
+          "occupancy_lag_3",
+          0.0030675238192696907
+        ],
+        [
+          "traffic_volume_rolling_mean_6",
+          0.0030418230935035594
+        ],
+        [
+          "temperature",
+          0.002946314086450452
+        ],
+        [
+          "day_of_month",
+          0.0028553758852552626
+        ],
+        [
+          "avg_speed_lag_4",
+          0.002342501205398939
+        ],
+        [
+          "avg_speed_rolling_mean_3",
+          0.0019139262988437712
+        ],
+        [
+          "traffic_volume_lag_3",
+          0.0017751937567126897
+        ],
+        [
+          "traffic_volume_lag_2",
+          0.0016918055918325957
+        ],
+        [
+          "visibility",
+          0.0016789239994631222
+        ],
+        [
+          "is_weekend",
+          0.0015298949365751158
+        ],
+        [
+          "minute",
+          0.0012093287290340982
+        ],
+        [
+          "traffic_volume_rolling_mean_3",
+          0.001155878313976877
+        ],
+        [
+          "is_evening_peak",
+          0.001060251947242552
+        ],
+        [
+          "occupancy_lag_4",
+          0.0004475819146311455
+        ],
+        [
+          "month",
+          0.0
+        ],
+        [
+          "weather_rain",
+          0.0
+        ],
+        [
+          "weather_fog",
+          0.0
+        ],
+        [
+          "is_rainy",
+          0.0
+        ],
+        [
+          "is_foggy",
+          0.0
+        ],
+        [
+          "is_low_visibility",
+          0.0
+        ],
+        [
+          "event_flag",
+          0.0
+        ],
+        [
+          "roadwork_flag",
+          0.0
+        ],
+        [
+          "is_morning_peak",
+          -0.00014633364693930062
+        ],
+        [
+          "day_cos",
+          -0.0007143549770883162
+        ],
+        [
+          "weather_cloudy",
+          -0.0009226913911276168
+        ],
+        [
+          "traffic_volume_rolling_mean_12",
+          -0.0018567598042130706
+        ],
+        [
+          "day_sin",
+          -0.003630514434029086
+        ]
+      ],
+      "test_eval": {
+        "test": {
+          "n": 22506,
+          "accuracy": 0.8664,
+          "precision_macro": 0.7512,
+          "recall_macro": 0.7821,
+          "f1_macro": 0.7653,
+          "precision_weighted": 0.8769,
+          "recall_weighted": 0.8664,
+          "f1_weighted": 0.8705,
+          "confusion_matrix": [
+            [
+              12480,
+              1031,
+              0,
+              0
+            ],
+            [
+              187,
+              4620,
+              600,
+              20
+            ],
+            [
+              0,
+              261,
+              1456,
+              490
+            ],
+            [
+              0,
+              2,
+              415,
+              944
+            ]
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "target_names": [
+            "Free-flow",
+            "Moderate",
+            "Heavy",
+            "Severe"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9852    0.9237    0.9535     13511\n    Moderate     0.7812    0.8513    0.8147      5427\n       Heavy     0.5892    0.6597    0.6225      2207\n      Severe     0.6492    0.6936    0.6707      1361\n\n    accuracy                         0.8664     22506\n   macro avg     0.7512    0.7821    0.7653     22506\nweighted avg     0.8769    0.8664    0.8705     22506\n"
+        },
+        "test_predictions_finite": true,
+        "n_test": 22506
+      }
+    }
+  },
+  "artifacts": {
+    "traffic_volume": {
+      "optimized": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\traffic_volume\\optimized.joblib",
+      "xgboost": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\traffic_volume\\xgboost.joblib",
+      "random_forest": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\traffic_volume\\random_forest.joblib",
+      "best_params": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\traffic_volume\\best_params.json"
+    },
+    "avg_speed": {
+      "optimized": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\avg_speed\\optimized.joblib",
+      "xgboost": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\avg_speed\\xgboost.joblib",
+      "random_forest": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\avg_speed\\random_forest.joblib",
+      "best_params": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\avg_speed\\best_params.json"
+    },
+    "congestion": {
+      "optimized": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\congestion\\optimized.joblib",
+      "xgboost": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\congestion\\xgboost.joblib",
+      "random_forest": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\congestion\\random_forest.joblib",
+      "best_params": "C:\\Users\\adith\\Desktop\\AI-Powered Smart Traffic Flow Prediction Platform\\models\\optimized\\congestion\\best_params.json"
+    }
+  },
+  "congestion_labels": [
+    "Free-flow",
+    "Moderate",
+    "Heavy",
+    "Severe"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "task": "congestion",
+  "selected_family": "xgboost",
+  "best_params": {
+    "colsample_bytree": 0.9400154311159197,
+    "gamma": 0.04158610936781717,
+    "learning_rate": 0.03595261496326424,
+    "max_depth": 8,
+    "min_child_weight": 3,
+    "n_estimators": 371,
+    "reg_alpha": 0.19793393548238733,
+    "reg_lambda": 3.7640763958637082,
+    "subsample": 0.7888859700647797
+  },
+  "cv_score": 0.7366216782721909,
+  "primary_metric": "f1_macro",
+  "families": {
+    "xgboost": {
+      "best_params": {
+        "colsample_bytree": 0.9400154311159197,
+        "gamma": 0.04158610936781717,
+        "learning_rate": 0.03595261496326424,
+        "max_depth": 8,
+        "min_child_weight": 3,
+        "n_estimators": 371,
+        "reg_alpha": 0.19793393548238733,
+        "reg_lambda": 3.7640763958637082,
+        "subsample": 0.7888859700647797
+      },
+      "cv_score": 0.7366216782721909
+    },
+    "random_forest": {
+      "best_params": {
+        "max_depth": 14,
+        "max_features": 0.3,
+        "min_samples_leaf": 4,
+        "min_samples_split": 8,
+        "n_estimators": 163
+      },
+      "cv_score": 0.7315140168706035
+    }
+  }
+}
