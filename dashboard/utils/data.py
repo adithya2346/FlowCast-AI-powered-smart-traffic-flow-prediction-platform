@@ -127,10 +127,20 @@ def deep_learning_manifest() -> dict:
     return _read_json(DEEP_LEARNING_MANIFEST)
 
 
+@lru_cache(maxsize=1)
+def forecast_all() -> Dict[str, dict]:
+    """Latest-state prediction for every road across all horizons (memoised).
+
+    Used by the congestion-heatmap and road-comparison views; computing all 25
+    segments once and caching avoids repeating the work on every widget change.
+    """
+    return service().predict_all()
+
+
 def clear_caches() -> None:
     """Clear every memoised loader (used by the data-refresh module)."""
     for fn in (
-        features, service, prediction_manifest, benchmark_manifest,
+        features, service, forecast_all, prediction_manifest, benchmark_manifest,
         classical_manifest, optimized_manifest, deep_learning_manifest,
     ):
         fn.cache_clear()
