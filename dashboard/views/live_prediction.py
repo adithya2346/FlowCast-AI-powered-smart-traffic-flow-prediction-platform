@@ -132,7 +132,7 @@ def render() -> None:
             st.plotly_chart(figures.congestion_share_bar(share, title="Current congestion probabilities"),
                             use_container_width=True)
         with c4:
-            recent = data.timeline(road_id).tail(96)
+            recent = data.timeline(road_id=road_id).tail(96)
             st.plotly_chart(figures.volume_timeline(recent, title="Recent observed volume"),
                             use_container_width=True)
 
