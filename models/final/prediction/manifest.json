@@ -1,0 +1,463 @@
+{
+  "phase": 12,
+  "generated_at": "2026-12-22 17:32:33",
+  "models_root": "models/final",
+  "feature_columns": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "is_morning_peak",
+    "is_evening_peak",
+    "is_peak_hour",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "traffic_volume_lag_1",
+    "traffic_volume_lag_2",
+    "traffic_volume_lag_3",
+    "traffic_volume_lag_4",
+    "avg_speed_lag_1",
+    "avg_speed_lag_2",
+    "avg_speed_lag_3",
+    "avg_speed_lag_4",
+    "occupancy_lag_1",
+    "occupancy_lag_2",
+    "occupancy_lag_3",
+    "occupancy_lag_4",
+    "traffic_volume_rolling_mean_3",
+    "traffic_volume_rolling_mean_6",
+    "traffic_volume_rolling_mean_12",
+    "avg_speed_rolling_mean_3",
+    "occupancy_rolling_mean_3",
+    "temperature",
+    "rainfall",
+    "visibility",
+    "weather_clear",
+    "weather_cloudy",
+    "weather_rain",
+    "weather_fog",
+    "is_rainy",
+    "is_foggy",
+    "is_low_visibility",
+    "public_holiday",
+    "event_flag",
+    "roadwork_flag",
+    "is_special_day",
+    "latitude",
+    "longitude",
+    "road_capacity",
+    "signal_timing"
+  ],
+  "horizons": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "step_minutes": 30,
+  "current_models": {
+    "traffic_volume": {
+      "file": "classical/traffic_volume/selected.joblib",
+      "target": "target_traffic_volume",
+      "sigma": 54.7925,
+      "coverage_90": 0.8971,
+      "val": {
+        "n": 25788,
+        "mae": 37.4698,
+        "rmse": 54.7935,
+        "r2": 0.9612,
+        "mape": 0.0893,
+        "mape_n_evaluated": 25788,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "avg_speed": {
+      "file": "classical/avg_speed/selected.joblib",
+      "target": "target_avg_speed",
+      "sigma": 3.4308,
+      "coverage_90": 0.9051,
+      "val": {
+        "n": 25793,
+        "mae": 2.6466,
+        "rmse": 3.4308,
+        "r2": 0.9086,
+        "mape": 0.0831,
+        "mape_n_evaluated": 25793,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "congestion": {
+      "file": "classical/congestion/selected.joblib",
+      "target": "target_congestion_level",
+      "val": {
+        "n": 22507,
+        "accuracy": 0.8652,
+        "precision_macro": 0.7448,
+        "recall_macro": 0.7781,
+        "f1_macro": 0.7602,
+        "precision_weighted": 0.8749,
+        "recall_weighted": 0.8652,
+        "f1_weighted": 0.8691,
+        "confusion_matrix": [
+          [
+            12642,
+            1028,
+            0,
+            0
+          ],
+          [
+            270,
+            4558,
+            620,
+            19
+          ],
+          [
+            0,
+            251,
+            1455,
+            471
+          ],
+          [
+            0,
+            1,
+            374,
+            818
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_names": [
+          "Free-flow",
+          "Moderate",
+          "Heavy",
+          "Severe"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n   Free-flow     0.9791    0.9248    0.9512     13670\n    Moderate     0.7807    0.8337    0.8064      5467\n       Heavy     0.5941    0.6684    0.6291      2177\n      Severe     0.6254    0.6857    0.6541      1193\n\n    accuracy                         0.8652     22507\n   macro avg     0.7448    0.7781    0.7602     22507\nweighted avg     0.8749    0.8652    0.8691     22507\n"
+      }
+    }
+  },
+  "horizon_models": {
+    "traffic_volume_30min": {
+      "metric": "traffic_volume",
+      "horizon_minutes": 30,
+      "target": "target_traffic_volume_30min",
+      "file": "horizon/traffic_volume_30min.joblib",
+      "sigma": 54.5481,
+      "coverage_90": 0.8981,
+      "n_train": 117553,
+      "n_val": 25141,
+      "n_test": 25113,
+      "val": {
+        "n": 25141,
+        "mae": 37.4669,
+        "rmse": 54.5576,
+        "r2": 0.9616,
+        "mape": 0.0914,
+        "mape_n_evaluated": 25141,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25113,
+        "mae": 38.0669,
+        "rmse": 55.992,
+        "r2": 0.9622,
+        "mape": 0.0906,
+        "mape_n_evaluated": 25113,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "traffic_volume_60min": {
+      "metric": "traffic_volume",
+      "horizon_minutes": 60,
+      "target": "target_traffic_volume_60min",
+      "file": "horizon/traffic_volume_60min.joblib",
+      "sigma": 55.4442,
+      "coverage_90": 0.8963,
+      "n_train": 117571,
+      "n_val": 25123,
+      "n_test": 25099,
+      "val": {
+        "n": 25123,
+        "mae": 38.1288,
+        "rmse": 55.4612,
+        "r2": 0.9605,
+        "mape": 0.0943,
+        "mape_n_evaluated": 25123,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25099,
+        "mae": 39.0599,
+        "rmse": 57.0243,
+        "r2": 0.9607,
+        "mape": 0.094,
+        "mape_n_evaluated": 25099,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "traffic_volume_90min": {
+      "metric": "traffic_volume",
+      "horizon_minutes": 90,
+      "target": "target_traffic_volume_90min",
+      "file": "horizon/traffic_volume_90min.joblib",
+      "sigma": 56.3364,
+      "coverage_90": 0.8995,
+      "n_train": 117593,
+      "n_val": 25125,
+      "n_test": 25081,
+      "val": {
+        "n": 25125,
+        "mae": 38.8578,
+        "rmse": 56.3945,
+        "r2": 0.9591,
+        "mape": 0.0986,
+        "mape_n_evaluated": 25125,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25081,
+        "mae": 38.8247,
+        "rmse": 56.8242,
+        "r2": 0.9609,
+        "mape": 0.0939,
+        "mape_n_evaluated": 25081,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "traffic_volume_120min": {
+      "metric": "traffic_volume",
+      "horizon_minutes": 120,
+      "target": "target_traffic_volume_120min",
+      "file": "horizon/traffic_volume_120min.joblib",
+      "sigma": 57.2125,
+      "coverage_90": 0.9011,
+      "n_train": 117560,
+      "n_val": 25137,
+      "n_test": 25048,
+      "val": {
+        "n": 25137,
+        "mae": 39.4753,
+        "rmse": 57.2519,
+        "r2": 0.9579,
+        "mape": 0.1,
+        "mape_n_evaluated": 25137,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25048,
+        "mae": 39.587,
+        "rmse": 57.5969,
+        "r2": 0.9597,
+        "mape": 0.0971,
+        "mape_n_evaluated": 25048,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "avg_speed_30min": {
+      "metric": "avg_speed",
+      "horizon_minutes": 30,
+      "target": "target_avg_speed_30min",
+      "file": "horizon/avg_speed_30min.joblib",
+      "sigma": 3.4713,
+      "coverage_90": 0.9003,
+      "n_train": 117540,
+      "n_val": 25144,
+      "n_test": 25127,
+      "val": {
+        "n": 25144,
+        "mae": 2.6801,
+        "rmse": 3.4716,
+        "r2": 0.9067,
+        "mape": 0.0837,
+        "mape_n_evaluated": 25144,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25127,
+        "mae": 2.701,
+        "rmse": 3.5214,
+        "r2": 0.9098,
+        "mape": 0.0856,
+        "mape_n_evaluated": 25127,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "avg_speed_60min": {
+      "metric": "avg_speed",
+      "horizon_minutes": 60,
+      "target": "target_avg_speed_60min",
+      "file": "horizon/avg_speed_60min.joblib",
+      "sigma": 3.4634,
+      "coverage_90": 0.8977,
+      "n_train": 117562,
+      "n_val": 25127,
+      "n_test": 25112,
+      "val": {
+        "n": 25127,
+        "mae": 2.678,
+        "rmse": 3.464,
+        "r2": 0.9075,
+        "mape": 0.0836,
+        "mape_n_evaluated": 25127,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25112,
+        "mae": 2.7426,
+        "rmse": 3.5628,
+        "r2": 0.9073,
+        "mape": 0.0856,
+        "mape_n_evaluated": 25112,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "avg_speed_90min": {
+      "metric": "avg_speed",
+      "horizon_minutes": 90,
+      "target": "target_avg_speed_90min",
+      "file": "horizon/avg_speed_90min.joblib",
+      "sigma": 3.4757,
+      "coverage_90": 0.8966,
+      "n_train": 117585,
+      "n_val": 25128,
+      "n_test": 25098,
+      "val": {
+        "n": 25128,
+        "mae": 2.6947,
+        "rmse": 3.4764,
+        "r2": 0.9068,
+        "mape": 0.0843,
+        "mape_n_evaluated": 25128,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25098,
+        "mae": 2.7492,
+        "rmse": 3.5752,
+        "r2": 0.9063,
+        "mape": 0.086,
+        "mape_n_evaluated": 25098,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    },
+    "avg_speed_120min": {
+      "metric": "avg_speed",
+      "horizon_minutes": 120,
+      "target": "target_avg_speed_120min",
+      "file": "horizon/avg_speed_120min.joblib",
+      "sigma": 3.5126,
+      "coverage_90": 0.8995,
+      "n_train": 117547,
+      "n_val": 25143,
+      "n_test": 25060,
+      "val": {
+        "n": 25143,
+        "mae": 2.7224,
+        "rmse": 3.5154,
+        "r2": 0.9049,
+        "mape": 0.0848,
+        "mape_n_evaluated": 25143,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      },
+      "test": {
+        "n": 25060,
+        "mae": 2.7663,
+        "rmse": 3.5961,
+        "r2": 0.9051,
+        "mape": 0.0861,
+        "mape_n_evaluated": 25060,
+        "mape_n_zero_excluded": 0,
+        "mape_zero_policy": "exclude"
+      }
+    }
+  },
+  "accident_risk": {
+    "target": "target_accident_risk",
+    "file": "accident_risk/selected.joblib",
+    "positive_rate_train": 0.0093,
+    "scale_pos_weight": 106.0208,
+    "threshold": 0.5,
+    "n_train": 123716,
+    "n_val": 26482,
+    "n_test": 26503,
+    "roc_auc_val": 0.5578,
+    "roc_auc_test": 0.5263,
+    "average_precision_val": 0.0126,
+    "average_precision_test": 0.0126
+  },
+  "congestion": {
+    "method": "speed-nearest-centre (training medians)",
+    "speed_centres": {
+      "Free-flow": 49.5,
+      "Moderate": 37.2,
+      "Heavy": 24.9,
+      "Severe": 14.0
+    },
+    "derived_accuracy_test": 0.9129
+  },
+  "segment_lengths_km": {
+    "NL-001": 1.99,
+    "NL-002": 0.86,
+    "NL-003": 2.0201,
+    "NL-004": 0.8299,
+    "NL-005": 1.06,
+    "NL-006": 1.9999,
+    "NL-007": 1.1,
+    "NL-008": 3.1898,
+    "NL-009": 2.17,
+    "NL-010": 3.4403,
+    "NL-011": 3.4,
+    "NL-012": 2.7699,
+    "NL-013": 2.0299,
+    "NL-014": 1.81,
+    "NL-015": 1.33,
+    "NL-016": 1.9201,
+    "NL-017": 1.3,
+    "NL-018": 3.2902,
+    "NL-019": 2.4898,
+    "NL-020": 2.77,
+    "NL-021": 2.6501,
+    "NL-022": 2.88,
+    "NL-023": 1.65,
+    "NL-024": 3.0503,
+    "NL-025": 2.48
+  },
+  "confidence": {
+    "method": "regression: 1 - z*sigma/(|pred|+z*sigma); classification: class probability",
+    "z": 1.6449,
+    "interval": "90%",
+    "sigma_source": "validation residual std (ddof=1)",
+    "validated_by": "empirical coverage of the +/-z*sigma interval on the untouched test split"
+  },
+  "limitations": [
+    "Future congestion labels do not exist; future congestion is derived from predicted speed.",
+    "Accident risk has only a current-window target (no future accident labels).",
+    "Regression confidence is an empirical residual-based heuristic, not a calibrated probability.",
+    "Seasonal coverage of the dataset is January-May only."
+  ]
+}
