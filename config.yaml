@@ -1,0 +1,79 @@
+# FlowCast – Project configuration
+# AI-Powered Smart Traffic Flow Prediction Platform
+
+project:
+  name: FlowCast
+  title: Smart Traffic Flow Prediction Platform
+  version: "1.0"
+  description: >-
+    Short-horizon traffic forecasting for the Northline Corridor: volume,
+    congestion, travel time and accident risk per road segment and time window.
+
+# ---------------------------------------------------------------------------
+# Dataset locations
+# ---------------------------------------------------------------------------
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  # Source tables (delivered records; placed in data/raw during Phase 2)
+  files:
+    traffic_sensor_log: data/raw/traffic_sensor_log.csv
+    weather_observations: data/raw/weather_observations.csv
+    calendar_events: data/raw/calendar_events.csv
+  # Analysis-ready output produced by the cleaning pipeline
+  processed_dataset: data/processed/traffic_processed.parquet
+
+# ---------------------------------------------------------------------------
+# Corridor / dataset characteristics
+# ---------------------------------------------------------------------------
+corridor:
+  name: Northline Corridor
+  num_road_segments: 25
+  aggregation_interval_minutes: 30
+  road_segment_id_prefix: NL-
+
+# ---------------------------------------------------------------------------
+# Prediction targets and horizons
+# ---------------------------------------------------------------------------
+prediction:
+  # Forecast horizons ahead of the current window
+  horizons_minutes: [30, 60, 90, 120]
+  targets:
+    - traffic_volume      # regression
+    - avg_speed           # regression
+    - travel_time         # regression (derived)
+    - congestion_level    # classification (4-class)
+    - accident_risk       # classification (probability)
+
+# ---------------------------------------------------------------------------
+# Reproducibility
+# ---------------------------------------------------------------------------
+reproducibility:
+  random_seed: 42
+
+# ---------------------------------------------------------------------------
+# Modelling configuration (placeholders – filled in later phases)
+# ---------------------------------------------------------------------------
+models:
+  evaluate:
+    split: time_based          # never random k-fold for time series
+    metrics:
+      regression: [rmse, mae, mape, r2]
+      classification: [macro_f1, precision, recall, roc_auc, confusion_matrix]
+  classical:
+    linear_regression: {}
+    decision_tree: {}
+    random_forest: {}
+    xgboost: {}
+    svm: {}
+  deep_learning:
+    architecture: lstm         # lstm | gru
+    sequence_length: 48        # windows (24h of 30-min steps)
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 50
+    early_stopping_patience: 5

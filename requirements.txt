@@ -1,0 +1,30 @@
+# FlowCast – Python dependencies
+# Environment: Python 3.11 (verified on 3.11.18)
+# Versions pinned to the verified installation.
+
+# Numerics & data
+numpy==2.4.6
+pandas==3.1.2
+
+# Classical machine learning
+scikit-learn==1.9.1
+xgboost==3.2.0
+
+# Deep learning (CPU build)
+torch==2.16.0
+
+# Visualisation
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+
+# Dashboard
+streamlit==1.69.0
+
+# Notebooks
+jupyter==1.1.1
+
+# Utilities
+pyyaml==6.0.5
+joblib==1.6.0
+tqdm==4.70.2
