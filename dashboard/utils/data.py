@@ -137,11 +137,45 @@ def forecast_all() -> Dict[str, dict]:
     return service().predict_all()
 
 
+@lru_cache(maxsize=4)
+def test_predictions(task: str) -> tuple:
+    """Actual vs predicted values for a selected model on the untouched test split.
+
+    ``task`` is one of ``traffic_volume``, ``avg_speed`` (regression) or
+    ``congestion`` (classification). Returns ``(y_true, y_pred)`` as lists,
+    recomputed with the very model the engine uses - no stored values are faked.
+    """
+    import joblib
+
+    df = features()
+    manifest = prediction_manifest()
+    entry = (manifest.get("current_models") or {}).get(task)
+    if not entry:
+        raise KeyError(f"no current model recorded for task {task!r}")
+    model = joblib.load(MODELS_FINAL / entry["file"])
+    split = ml_models.time_split(df)
+    X = df[manifest["feature_columns"]]
+    mask = split["masks"]["test"]
+
+    if task == "congestion":
+        y = df["target_congestion_level"].map(CONGESTION_LABEL_MAP)
+        present = y.notna().to_numpy()
+        m = mask & present
+        pred = model.predict(X[m])
+        return y[m].astype(int).to_numpy().tolist(), [int(p) for p in pred]
+
+    y = pd.to_numeric(df[entry["target"]], errors="coerce")
+    present = y.notna().to_numpy()
+    m = mask & present
+    pred = model.predict(X[m])
+    return y[m].to_numpy().tolist(), [float(p) for p in pred]
+
+
 def clear_caches() -> None:
     """Clear every memoised loader (used by the data-refresh module)."""
     for fn in (
-        features, service, forecast_all, prediction_manifest, benchmark_manifest,
-        classical_manifest, optimized_manifest, deep_learning_manifest,
+        features, service, forecast_all, test_predictions, prediction_manifest,
+        benchmark_manifest, classical_manifest, optimized_manifest, deep_learning_manifest,
     ):
         fn.cache_clear()
 
